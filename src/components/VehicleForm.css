@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500&display=swap');
+
+.vehicle-form-bg, .vehicle-form-card, .vehicle-form-section, .vehicle-form-row, .vehicle-form-input, .vehicle-form-date, .vehicle-form-label, .vehicle-form-add-btn, .vehicle-form-submit-btn, .vehicle-form-error {
+  font-family: 'Inter', 'Poppins', sans-serif;
+}
+
+.vehicle-form-bg {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+  padding: 40px 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vehicle-form-card {
+  background: rgba(255,255,255,0.98);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  padding: 40px 32px;
+  max-width: 800px;
+  width: 100%;
+  text-align: center;
+}
+
+.vehicle-form-card h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #2C5EFF;
+  font-family: 'Poppins', sans-serif;
+  margin-bottom: 24px;
+}
+
+.vehicle-form-section {
+  margin-bottom: 24px;
+}
+
+.vehicle-form-label {
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.vehicle-form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.vehicle-form-input, .vehicle-form-date {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 2px solid #e0e0e0;
+  font-size: 1rem;
+  background: #f8f8f8;
+  transition: border-color 0.3s;
+}
+
+.vehicle-form-input:focus, .vehicle-form-date:focus {
+  border-color: #2C5EFF;
+  outline: none;
+}
+
+.vehicle-form-add-btn {
+  background: linear-gradient(135deg, #2C5EFF, #00C896);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 8px;
+  margin-top: 4px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.vehicle-form-add-btn:hover {
+  background: linear-gradient(135deg, #00C896, #2C5EFF);
+  transform: scale(1.05);
+}
+
+.vehicle-form-submit-btn {
+  background: linear-gradient(135deg, #2C5EFF, #00C896);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 32px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 18px;
+  box-shadow: 0 4px 16px rgba(60,60,60,0.12);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.vehicle-form-submit-btn:hover {
+  background: linear-gradient(135deg, #00C896, #2C5EFF);
+  transform: scale(1.04);
+}
+
+.vehicle-form-error {
+  color: #FF3B30;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .vehicle-form-card {
+    padding: 24px 8px;
+    max-width: 98vw;
+  }
+  .vehicle-form-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

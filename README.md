@@ -68,3 +68,42 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+# Vehicle Management React App
+
+## Features
+- Create daily vehicle info (POST API)
+- Fetch vehicle info by date (GET API)
+- Simple UI for input and display
+- Axios for API calls
+- Organized folder structure: components, pages, services
+
+## How to Run
+1. Install dependencies (if not done):
+   ```
+   npm install
+   ```
+2. Start the development server:
+   ```
+   npm start
+   ```
+   The app will open at http://localhost:3000
+
+## How to Build
+To create a production build:
+```
+npm run build
+```
+The build will be in the `build/` folder.
+
+## API Endpoints
+- **POST** http://localhost:5211/vehicle/createDailyVehicleInfo
+- **GET** http://localhost:5211/vehicle/by-vehicle-date?vehicleName=...&date=...
+
+## Folder Structure
+- `src/components` — UI components
+- `src/pages` — (for future page components)
+- `src/services` — API calls
+
+---
+Replace API URLs with your backend if needed.
