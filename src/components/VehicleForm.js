@@ -5,12 +5,31 @@ import './VehicleForm.css';
 
 const VehicleForm = ({ onCreated }) => {
   const [form, setForm] = useState({
-    vehicleName: '',
     vehicleNumber: '',
     date: '',
     partsformaintanance: [{ sparePartName: '', cost: '' }],
     rechargeDTOS: [{ rechargeEntityName: '', rechargeAmount: '' }],
   });
+
+  const handleDeleteRow = (arrayName, idx) => {
+    if (form[arrayName].length > 1) {
+      const updated = form[arrayName].filter((_, i) => i !== idx);
+      setForm({ ...form, [arrayName]: updated });
+    }
+  };
+
+  const canDeleteRow = (arrayName, idx) => {
+    if (arrayName === 'partsformaintanance') {
+      return form[arrayName].length > 1 && 
+             form[arrayName][idx].sparePartName !== '' && 
+             form[arrayName][idx].cost !== '';
+    } else if (arrayName === 'rechargeDTOS') {
+      return form[arrayName].length > 1 && 
+             form[arrayName][idx].rechargeEntityName !== '' && 
+             form[arrayName][idx].rechargeAmount !== '';
+    }
+    return false;
+  };
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -36,7 +55,6 @@ const VehicleForm = ({ onCreated }) => {
     try {
       const payload = {
         vehicleDTO: {
-          vehicleName: form.vehicleName,
           vehicleNumber: form.vehicleNumber,
         },
         date: form.date,
@@ -56,10 +74,6 @@ const VehicleForm = ({ onCreated }) => {
       <form className="vehicle-form-card" onSubmit={handleSubmit}>
         <h2>Create Daily Vehicle Info</h2>
         <div className="vehicle-form-section">
-          <label className="vehicle-form-label">Vehicle Name</label>
-          <input className="vehicle-form-input" name="vehicleName" placeholder="Vehicle Name" value={form.vehicleName} onChange={handleChange} required />
-        </div>
-        <div className="vehicle-form-section">
           <label className="vehicle-form-label">Vehicle Number</label>
           <input className="vehicle-form-input" name="vehicleNumber" placeholder="Vehicle Number" value={form.vehicleNumber} onChange={handleChange} required />
         </div>
@@ -73,6 +87,14 @@ const VehicleForm = ({ onCreated }) => {
             <div className="vehicle-form-row" key={idx}>
               <input className="vehicle-form-input" placeholder="Spare Part Name" value={part.sparePartName} onChange={e => handleArrayChange('partsformaintanance', idx, 'sparePartName', e.target.value)} required />
               <input className="vehicle-form-input" placeholder="Cost" type="number" value={part.cost} onChange={e => handleArrayChange('partsformaintanance', idx, 'cost', e.target.value)} required />
+              <button
+                type="button"
+                className="vehicle-form-delete-btn"
+                onClick={() => handleDeleteRow('partsformaintanance', idx)}
+                disabled={!canDeleteRow('partsformaintanance', idx)}
+              >
+                <i className="fas fa-trash"></i>
+              </button>
             </div>
           ))}
           <button type="button" className="vehicle-form-add-btn" onClick={() => handleAddRow('partsformaintanance', { sparePartName: '', cost: '' })}>Add Part</button>
@@ -83,6 +105,14 @@ const VehicleForm = ({ onCreated }) => {
             <div className="vehicle-form-row" key={idx}>
               <input className="vehicle-form-input" placeholder="Recharge Entity Name" value={rec.rechargeEntityName} onChange={e => handleArrayChange('rechargeDTOS', idx, 'rechargeEntityName', e.target.value)} required />
               <input className="vehicle-form-input" placeholder="Recharge Amount" type="number" value={rec.rechargeAmount} onChange={e => handleArrayChange('rechargeDTOS', idx, 'rechargeAmount', e.target.value)} required />
+              <button
+                type="button"
+                className="vehicle-form-delete-btn"
+                onClick={() => handleDeleteRow('rechargeDTOS', idx)}
+                disabled={!canDeleteRow('rechargeDTOS', idx)}
+              >
+                <i className="fas fa-trash"></i>
+              </button>
             </div>
           ))}
           <button type="button" className="vehicle-form-add-btn" onClick={() => handleAddRow('rechargeDTOS', { rechargeEntityName: '', rechargeAmount: '' })}>Add Recharge</button>

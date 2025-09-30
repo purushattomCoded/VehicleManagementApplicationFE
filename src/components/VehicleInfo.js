@@ -1,3 +1,4 @@
+// Version V.1.2 snapshot of VehicleInfo.js
 
 import React, { useState } from 'react';
 import { getVehicleInfoByDate } from '../services/vehicleService';

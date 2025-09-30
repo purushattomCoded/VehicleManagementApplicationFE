@@ -1,0 +1,47 @@
+.vehicle-form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+  align-items: flex-end;
+}
+
+.vehicle-form-row input,
+.vehicle-form-row select {
+  flex: 1;
+}
+
+/* Delete button styles */
+.vehicle-form-delete-btn {
+  background: #FF3B30;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px;
+  height: 44px;
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.vehicle-form-delete-btn:hover {
+  background: #d32f2f;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 59, 48, 0.3);
+}
+
+.vehicle-form-delete-btn:disabled {
+  background: #cccccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.vehicle-form-delete-btn i {
+  color: white;
+  font-size: 1.1rem;
+}

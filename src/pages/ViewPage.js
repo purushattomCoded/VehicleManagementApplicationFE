@@ -8,6 +8,10 @@ const ViewPage = () => {
   const navigate = useNavigate();
   return (
     <div className="page-bg">
+      <button className="page-back-btn" onClick={() => navigate('/')}>
+        <i className="fas fa-arrow-left"></i>
+        Back to Home
+      </button>
       <div className="page-content">
         <VehicleInfo />
       </div>

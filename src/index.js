@@ -2,22 +2,14 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import reportWebVitals from './reportWebVitals';
-import HomePage from './pages/HomePage';
-import CreatePage from './pages/CreatePage';
-import ViewPage from './pages/ViewPage';
-import RangePage from './pages/RangePage';
+import App from './App';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/create" element={<CreatePage />} />
-        <Route path="/view" element={<ViewPage />} />
-        <Route path="/range" element={<RangePage />} />
-      </Routes>
+      <App />
     </BrowserRouter>
   </React.StrictMode>
 );

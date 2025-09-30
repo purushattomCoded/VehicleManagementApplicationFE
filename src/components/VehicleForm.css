@@ -14,9 +14,9 @@
 }
 
 .vehicle-form-card {
-  background: rgba(255,255,255,0.98);
+  background: rgba(255, 255, 255, 0.98);
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
   padding: 40px 32px;
   max-width: 800px;
   width: 100%;
@@ -46,74 +46,64 @@
   display: flex;
   gap: 16px;
   margin-bottom: 12px;
+  align-items: flex-end;
 }
 
-.vehicle-form-input, .vehicle-form-date {
+/* .vehicle-form-row input,
+.vehicle-form-row select {
   flex: 1;
+} */
+
+.vehicle-form-input,
+.vehicle-form-date {
+  width: 100%;
   padding: 12px 16px;
   border-radius: 10px;
   border: 2px solid #e0e0e0;
   font-size: 1rem;
   background: #f8f8f8;
   transition: border-color 0.3s;
+  box-sizing: border-box; /* ensures full alignment */
 }
 
-.vehicle-form-input:focus, .vehicle-form-date:focus {
+.vehicle-form-input:focus,
+.vehicle-form-date:focus {
   border-color: #2C5EFF;
   outline: none;
 }
 
-.vehicle-form-add-btn {
-  background: linear-gradient(135deg, #2C5EFF, #00C896);
-  color: #fff;
+
+.vehicle-form-delete-btn {
+  background: #FF3B30;
+  color: white;
   border: none;
-  border-radius: 10px;
-  padding: 8px 18px;
-  font-size: 1rem;
-  font-weight: 600;
+  border-radius: 8px;
+  padding: 8px;
+  height: 44px;
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  margin-bottom: 8px;
-  margin-top: 4px;
-  transition: background 0.2s, transform 0.2s;
+  transition: all 0.3s ease;
+  margin-left: 8px;
+  flex-shrink: 0;
 }
 
-.vehicle-form-add-btn:hover {
-  background: linear-gradient(135deg, #00C896, #2C5EFF);
-  transform: scale(1.05);
+.vehicle-form-delete-btn:disabled {
+  background: #cccccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
-.vehicle-form-submit-btn {
-  background: linear-gradient(135deg, #2C5EFF, #00C896);
-  color: #fff;
-  border: none;
-  border-radius: 50px;
-  padding: 14px 32px;
-  font-size: 1.2rem;
-  font-weight: 700;
-  cursor: pointer;
-  margin-top: 18px;
-  box-shadow: 0 4px 16px rgba(60,60,60,0.12);
-  transition: background 0.2s, transform 0.2s;
+.vehicle-form-delete-btn:hover:not(:disabled) {
+  background: #d32f2f;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 59, 48, 0.3);
 }
 
-.vehicle-form-submit-btn:hover {
-  background: linear-gradient(135deg, #00C896, #2C5EFF);
-  transform: scale(1.04);
-}
-
-.vehicle-form-error {
-  color: #FF3B30;
-  font-weight: 600;
-  margin-top: 12px;
-}
-
-@media (max-width: 768px) {
-  .vehicle-form-card {
-    padding: 24px 8px;
-    max-width: 98vw;
-  }
-  .vehicle-form-row {
-    flex-direction: column;
-    gap: 8px;
-  }
+.vehicle-form-delete-btn i {
+  color: white;
+  font-size: 1.1rem;
 }

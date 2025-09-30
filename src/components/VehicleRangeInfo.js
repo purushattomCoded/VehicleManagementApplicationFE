@@ -1,3 +1,5 @@
+// Version V.1.4 snapshot of VehicleRangeInfo.js
+
 import React, { useState } from 'react';
 import { getVehicleInfoByDateRange } from '../services/vehicleService';
 import './VehicleRangeInfo.css';
@@ -230,4 +232,3 @@ const VehicleRangeInfo = () => {
 };
 
 export default VehicleRangeInfo;
-// ...existing code...
