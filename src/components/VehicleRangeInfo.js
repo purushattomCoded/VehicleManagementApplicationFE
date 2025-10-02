@@ -4,8 +4,13 @@ import React, { useState } from 'react';
 import { getVehicleInfoByDateRange } from '../services/vehicleService';
 import './VehicleRangeInfo.css';
 
-const VehicleRangeInfo = () => {
+const VehicleRangeInfo = ({ navigate }) => {
   const [vehicleNumber, setVehicleNumber] = useState('');
+  const [vehicleOptions, setVehicleOptions] = useState([]);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [filter, setFilter] = useState('');
+  const inputRef = React.useRef();
+  const dropdownRef = React.useRef();
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [infoList, setInfoList] = useState([]);
@@ -14,6 +19,24 @@ const VehicleRangeInfo = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [expandedDate, setExpandedDate] = useState(null);
+  React.useEffect(() => {
+    fetch('http://localhost:5211/vehicle/get-list-of-vehicleNumbers')
+      .then(res => res.json())
+      .then(data => setVehicleOptions(data));
+  }, []);
+  React.useEffect(() => {
+    if (!dropdownOpen) return;
+    const handleClick = (e) => {
+      if (
+        inputRef.current && !inputRef.current.contains(e.target) &&
+        dropdownRef.current && !dropdownRef.current.contains(e.target)
+      ) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClick);
+    return () => document.removeEventListener('mousedown', handleClick);
+  }, [dropdownOpen]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -50,11 +73,52 @@ const VehicleRangeInfo = () => {
       <div className="range-card">
         <div className="range-header">
           <h2 className="range-title">Vehicle Information by Date Range</h2>
+          {navigate && (
+            <button type="button" className="back-button" onClick={() => navigate('/Reports')}>
+              <i className="fas fa-arrow-left"></i> Back
+            </button>
+          )}
         </div>
         <form className="vehicle-range-form" onSubmit={handleSubmit}>
           <div className="vehicle-form-section">
             <label className="vehicle-form-label">Vehicle Number</label>
-            <input className="vehicle-form-input" placeholder="Vehicle Number" value={vehicleNumber} onChange={e => setVehicleNumber(e.target.value)} required />
+            <div style={{position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto'}}>
+              <input
+                ref={inputRef}
+                className="vehicle-form-input"
+                placeholder="Type or select Vehicle Number"
+                value={filter || vehicleNumber}
+                onChange={e => {
+                  setFilter(e.target.value);
+                  setDropdownOpen(true);
+                }}
+                onFocus={() => setDropdownOpen(true)}
+                required
+                style={{marginRight: '8px'}}
+              />
+              <button
+                type="button"
+                className="vehicle-form-submit-btn"
+                style={{marginLeft: '8px', borderRadius: '50px', padding: '14px 32px', fontSize: '1.2rem', fontWeight: 700, marginTop: 0}}
+                onClick={() => setDropdownOpen(o => !o)}
+              >
+                Show List
+              </button>
+              {dropdownOpen && (
+                <div ref={dropdownRef} className="vehicle-dropdown-list" style={{position: 'absolute', zIndex: 10, minWidth: '220px', maxWidth: '320px', width: '100%', maxHeight: '350px', overflowY: 'auto', top: '40px', left: '50%', transform: 'translateX(-50%)'}}>
+                  {vehicleOptions.filter(v => v.toLowerCase().includes((filter || '').toLowerCase())).map((v, idx) => (
+                    <div key={idx} className="vehicle-dropdown-item" onMouseDown={() => {
+                      setVehicleNumber(v);
+                      setFilter('');
+                      setDropdownOpen(false);
+                    }}>{v}</div>
+                  ))}
+                  {vehicleOptions.filter(v => v.toLowerCase().includes((filter || '').toLowerCase())).length === 0 && (
+                    <div className="vehicle-dropdown-item" style={{color: '#888'}}>No matches</div>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
           <div className="vehicle-form-section">
             <label className="vehicle-form-label">Start Date</label>

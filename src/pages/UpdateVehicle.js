@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../components/VehicleForm.css';
 import vehicleService from '../services/vehicleService';
@@ -6,6 +6,30 @@ import vehicleService from '../services/vehicleService';
 const UpdateVehicle = () => {
   const navigate = useNavigate();
   const [vehicleNumber, setVehicleNumber] = useState('');
+  const [vehicleOptions, setVehicleOptions] = useState([]);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [filter, setFilter] = useState('');
+  const inputRef = useRef();
+  const dropdownRef = useRef();
+  useEffect(() => {
+    fetch('http://localhost:5211/vehicle/get-list-of-vehicleNumbers')
+      .then(res => res.json())
+      .then(data => setVehicleOptions(data));
+  }, []);
+
+  useEffect(() => {
+    if (!dropdownOpen) return;
+    const handleClick = (e) => {
+      if (
+        inputRef.current && !inputRef.current.contains(e.target) &&
+        dropdownRef.current && !dropdownRef.current.contains(e.target)
+      ) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClick);
+    return () => document.removeEventListener('mousedown', handleClick);
+  }, [dropdownOpen]);
   const [form, setForm] = useState({ model: '', owner: '', type: '' });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -44,7 +68,44 @@ const UpdateVehicle = () => {
   return (
     <div className="vehicle-form-container">
       <h2>Update Vehicle Info</h2>
-      <input name="vehicleNumber" placeholder="Vehicle Number" value={vehicleNumber} onChange={e => setVehicleNumber(e.target.value)} />
+      <div style={{position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', marginBottom: '16px'}}>
+        <input
+          ref={inputRef}
+          name="vehicleNumber"
+          className="vehicle-form-input"
+          placeholder="Type or select Vehicle Number"
+          value={filter || vehicleNumber}
+          onChange={e => {
+            setFilter(e.target.value);
+            setDropdownOpen(true);
+          }}
+          onFocus={() => setDropdownOpen(true)}
+          required
+          style={{flex: 1, minWidth: '220px', maxWidth: '350px'}}
+        />
+        <button
+          type="button"
+          className="vehicle-form-submit-btn"
+          style={{marginLeft: '8px', borderRadius: '50px', padding: '14px 32px', fontSize: '1.2rem', fontWeight: 700, marginTop: 0}}
+          onClick={() => setDropdownOpen(o => !o)}
+        >
+          Show List
+        </button>
+        {dropdownOpen && (
+          <div ref={dropdownRef} style={{position: 'absolute', zIndex: 10, background: '#fff', border: '1px solid #ccc', minWidth: '220px', maxWidth: '320px', width: '100%', maxHeight: '350px', overflowY: 'auto', top: '40px'}}>
+            {vehicleOptions.filter(v => v.toLowerCase().includes((filter || '').toLowerCase())).map((v, idx) => (
+              <div key={idx} style={{padding: '8px', cursor: 'pointer'}} onMouseDown={() => {
+                setVehicleNumber(v);
+                setFilter('');
+                setDropdownOpen(false);
+              }}>{v}</div>
+            ))}
+            {vehicleOptions.filter(v => v.toLowerCase().includes((filter || '').toLowerCase())).length === 0 && (
+              <div style={{padding: '8px', color: '#888'}}>No matches</div>
+            )}
+          </div>
+        )}
+      </div>
       <button onClick={handleSearch} disabled={loading}>Search</button>
       {form.model && (
         <form className="vehicle-form" onSubmit={handleUpdate}>

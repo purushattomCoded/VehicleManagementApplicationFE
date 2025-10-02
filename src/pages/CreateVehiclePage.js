@@ -85,7 +85,7 @@ const CreateVehiclePage = () => {
       <div className="form-container">
       <div className="form-header">
         <h2 className="form-title">Create New Vehicle</h2>
-        <button className="back-button" onClick={() => navigate('/')}>
+        <button className="back-button" onClick={() => navigate('/VehicleManagement')}>
           <i className="fas fa-arrow-left"></i> Back
         </button>
       </div>
@@ -252,6 +252,7 @@ const CreateVehiclePage = () => {
               onChange={handleChange}
               required
             />
+
           </div>
         </div>
         

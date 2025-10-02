@@ -8,12 +8,8 @@ const RangePage = () => {
   const navigate = useNavigate();
   return (
     <div className="page-bg">
-      <button className="page-back-btn" onClick={() => navigate('/')}>
-        <i className="fas fa-arrow-left"></i>
-        Back to Home
-      </button>
       <div className="page-content">
-        <VehicleRangeInfo />
+        <VehicleRangeInfo navigate={navigate} />
       </div>
     </div>
   );

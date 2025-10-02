@@ -56,7 +56,7 @@ const ViewVehicleByNumberPage = () => {
     <div className="form-container">
       <div className="form-header">
         <h2 className="form-title">View Vehicle By Number</h2>
-        <button className="back-button" onClick={() => navigate('/')}>
+        <button className="back-button" onClick={() => navigate('/VehicleManagement')}>
           <i className="fas fa-arrow-left"></i> Back
         </button>
       </div>

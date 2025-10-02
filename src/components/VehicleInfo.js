@@ -4,12 +4,35 @@ import React, { useState } from 'react';
 import { getVehicleInfoByDate } from '../services/vehicleService';
 import './VehicleInfo.css';
 
-const VehicleInfo = () => {
+const VehicleInfo = ({ navigate }) => {
   const [vehicleNumber, setVehicleNumber] = useState('');
+  const [vehicleOptions, setVehicleOptions] = useState([]);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [filter, setFilter] = useState('');
+  const inputRef = React.useRef();
+  const dropdownRef = React.useRef();
   const [date, setDate] = useState('');
   const [info, setInfo] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  React.useEffect(() => {
+    fetch('http://localhost:5211/vehicle/get-list-of-vehicleNumbers')
+      .then(res => res.json())
+      .then(data => setVehicleOptions(data));
+  }, []);
+  React.useEffect(() => {
+    if (!dropdownOpen) return;
+    const handleClick = (e) => {
+      if (
+        inputRef.current && !inputRef.current.contains(e.target) &&
+        dropdownRef.current && !dropdownRef.current.contains(e.target)
+      ) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClick);
+    return () => document.removeEventListener('mousedown', handleClick);
+  }, [dropdownOpen]);
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -27,11 +50,54 @@ const VehicleInfo = () => {
   return (
     <div className="vehicle-form-bg">
       <div className="vehicle-form-card">
-        <h2>View Vehicle Info</h2>
+        <div className="form-header">
+          <h2 className="form-title">View Vehicle Info</h2>
+          {navigate && (
+            <button type="button" className="back-button" onClick={() => navigate('/Reports')}>
+              <i className="fas fa-arrow-left"></i> Back
+            </button>
+          )}
+        </div>
         <form onSubmit={handleSubmit}>
           <div className="vehicle-form-section">
             <label className="vehicle-form-label">Vehicle Number</label>
-            <input className="vehicle-form-input" placeholder="Vehicle Number" value={vehicleNumber} onChange={e => setVehicleNumber(e.target.value)} required />
+            <div style={{position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%'}}>
+              <input
+                ref={inputRef}
+                className="vehicle-form-input"
+                placeholder="Type or select Vehicle Number"
+                value={filter || vehicleNumber}
+                onChange={e => {
+                  setFilter(e.target.value);
+                  setDropdownOpen(true);
+                }}
+                onFocus={() => setDropdownOpen(true)}
+                required
+                style={{flex: 1, minWidth: '220px', maxWidth: '350px'}}
+              />
+              <button
+                type="button"
+                className="vehicle-form-submit-btn"
+                style={{marginLeft: '8px', borderRadius: '50px', padding: '14px 32px', fontSize: '1.2rem', fontWeight: 700, marginTop: 0}}
+                onClick={() => setDropdownOpen(o => !o)}
+              >
+                Show List
+              </button>
+              {dropdownOpen && (
+                <div ref={dropdownRef} style={{position: 'absolute', zIndex: 10, background: '#fff', border: '1px solid #ccc', minWidth: '220px', maxWidth: '320px', width: '100%', maxHeight: '350px', overflowY: 'auto', top: '40px'}}>
+                  {vehicleOptions.filter(v => v.toLowerCase().includes((filter || '').toLowerCase())).map((v, idx) => (
+                    <div key={idx} style={{padding: '8px', cursor: 'pointer'}} onMouseDown={() => {
+                      setVehicleNumber(v);
+                      setFilter('');
+                      setDropdownOpen(false);
+                    }}>{v}</div>
+                  ))}
+                  {vehicleOptions.filter(v => v.toLowerCase().includes((filter || '').toLowerCase())).length === 0 && (
+                    <div style={{padding: '8px', color: '#888'}}>No matches</div>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
           <div className="vehicle-form-section">
             <label className="vehicle-form-label">Date</label>

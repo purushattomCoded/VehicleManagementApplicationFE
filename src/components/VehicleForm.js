@@ -1,9 +1,78 @@
-
 import React, { useState } from 'react';
 import { createDailyVehicleInfo } from '../services/vehicleService';
 import './VehicleForm.css';
 
-const VehicleForm = ({ onCreated }) => {
+// Add VehicleNumberDropdown component above VehicleForm
+function VehicleNumberDropdown({ value, onChange }) {
+  const [vehicleOptions, setVehicleOptions] = React.useState([]);
+  const [dropdownOpen, setDropdownOpen] = React.useState(false);
+  const [filter, setFilter] = React.useState('');
+  const inputRef = React.useRef();
+  const dropdownRef = React.useRef();
+
+  React.useEffect(() => {
+    fetch('http://localhost:5211/vehicle/get-list-of-vehicleNumbers')
+      .then(res => res.json())
+      .then(data => setVehicleOptions(data));
+  }, []);
+
+  React.useEffect(() => {
+    if (!dropdownOpen) return;
+    const handleClick = (e) => {
+      if (
+        inputRef.current && !inputRef.current.contains(e.target) &&
+        dropdownRef.current && !dropdownRef.current.contains(e.target)
+      ) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClick);
+    return () => document.removeEventListener('mousedown', handleClick);
+  }, [dropdownOpen]);
+
+  return (
+    <div style={{position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%'}}>
+      <input
+        ref={inputRef}
+        className="vehicle-form-input"
+        placeholder="Type or select Vehicle Number"
+        value={filter || value}
+        onChange={e => {
+          setFilter(e.target.value);
+          setDropdownOpen(true);
+        }}
+        onFocus={() => setDropdownOpen(true)}
+        required
+        style={{flex: 1, minWidth: '220px', maxWidth: '350px'}}
+      />
+      <button
+        type="button"
+        className="vehicle-form-submit-btn"
+        style={{marginLeft: '8px', borderRadius: '50px', padding: '14px 32px', fontSize: '1.2rem', fontWeight: 700, marginTop: 0}}
+        onClick={() => setDropdownOpen(o => !o)}
+      >
+        Show List
+      </button>
+      {dropdownOpen && (
+        <div ref={dropdownRef} style={{position: 'absolute', zIndex: 10, background: '#fff', border: '1px solid #ccc', minWidth: '220px', maxWidth: '320px', width: '100%', maxHeight: '350px', overflowY: 'auto', top: '40px'}}>
+          {vehicleOptions.filter(v => v.toLowerCase().includes((filter || '').toLowerCase())).map((v, idx) => (
+            <div key={idx} style={{padding: '8px', cursor: 'pointer'}} onMouseDown={() => {
+              onChange(v);
+              setFilter('');
+              setDropdownOpen(false);
+            }}>{v}</div>
+          ))}
+          {vehicleOptions.filter(v => v.toLowerCase().includes((filter || '').toLowerCase())).length === 0 && (
+            <div style={{padding: '8px', color: '#888'}}>No matches</div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+const VehicleForm = ({ onCreated, navigate }) => {
   const [form, setForm] = useState({
     vehicleNumber: '',
     date: '',
@@ -54,9 +123,7 @@ const VehicleForm = ({ onCreated }) => {
     setError('');
     try {
       const payload = {
-        vehicleDTO: {
-          vehicleNumber: form.vehicleNumber,
-        },
+        vehicleNumber: form.vehicleNumber,
         date: form.date,
         partsformaintanance: form.partsformaintanance,
         rechargeDTOS: form.rechargeDTOS,
@@ -72,13 +139,20 @@ const VehicleForm = ({ onCreated }) => {
   return (
     <div className="vehicle-form-bg">
       <form className="vehicle-form-card" onSubmit={handleSubmit}>
-        <h2>Create Daily Vehicle Info</h2>
-        <div className="vehicle-form-section">
-          <label className="vehicle-form-label">Vehicle Number</label>
-          <input className="vehicle-form-input" name="vehicleNumber" placeholder="Vehicle Number" value={form.vehicleNumber} onChange={handleChange} required />
+        <div className="form-header">
+          <h2 className="form-title">Create Daily Vehicle Info</h2>
+          {navigate && (
+            <button type="button" className="back-button" onClick={() => navigate('/Reports')}>
+              <i className="fas fa-arrow-left"></i> Back
+            </button>
+          )}
         </div>
         <div className="vehicle-form-section">
-          <label className="vehicle-form-label">Date</label>
+          <label className="vehicle-form-label">Vehicle Number</label>
+          <VehicleNumberDropdown value={form.vehicleNumber} onChange={val => setForm(f => ({ ...f, vehicleNumber: val }))} />
+        </div>
+        <div className="vehicle-form-section">
+          <label className="vehicle-form-label">Select the Date</label>
           <input className="vehicle-form-date" name="date" type="date" value={form.date} onChange={handleChange} required />
         </div>
         <div className="vehicle-form-section">

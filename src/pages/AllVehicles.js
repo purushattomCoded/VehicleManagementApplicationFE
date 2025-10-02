@@ -85,7 +85,7 @@ const AllVehicles = () => {
     <div className="vehicle-container">
       <div className="vehicle-header">
         <h2 className="vehicle-title">All Vehicles</h2>
-        <button className="back-button" onClick={() => navigate('/')}>
+        <button className="back-button" onClick={() => navigate('/VehicleManagement')}>
           <i className="fas fa-arrow-left"></i> Back
         </button>
       </div>

@@ -59,7 +59,7 @@ const UpdateVehiclePage = () => {
     <div className="form-container">
       <div className="form-header">
         <h2 className="form-title">Update Vehicle Information</h2>
-        <button className="back-button" onClick={() => navigate('/')}>
+        <button className="back-button" onClick={() => navigate('/VehicleManagement')}>
           <i className="fas fa-arrow-left"></i> Back
         </button>
       </div>
