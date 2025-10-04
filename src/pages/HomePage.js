@@ -9,7 +9,9 @@ const HomePage = () => {
     navigate('/VehicleManagement');
   };
 
-
+  const handleDriverManagement = () => {
+    navigate('/DriverManagement');
+  };
 
   return (
     <div className="landing-page">
@@ -35,6 +37,15 @@ const HomePage = () => {
           <h2 className="action-title">Manage Vehicle Report</h2>
           <p className="action-description">Access all your vehicle reports and analytics</p>
           <button className="action-button">View Reports</button>
+        </div>
+
+        <div className="action-card primary" onClick={handleDriverManagement}>
+          <div className="action-icon">
+            <i className="fas fa-user-tie"></i>
+          </div>
+          <h2 className="action-title">Driver Management</h2>
+          <p className="action-description">Create and manage your driver information</p>
+          <button className="action-button">Manage Now</button>
         </div>
       </div>
     </div>
