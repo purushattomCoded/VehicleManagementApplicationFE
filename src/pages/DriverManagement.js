@@ -32,6 +32,14 @@ const DriverManagement = () => {
     }
   };
 
+  const handleDriverAllTimeAttendance = () => {
+    navigate('/DriverManagement/driverAllTimeAtandance');
+  };
+
+  const handleViewDriverAssignmentByDateRange = () => {
+    navigate('/DriverManagement/ViewDriverAssignmentByDateRange');
+  };
+
   // If on sub-route, show only the nested content
   if (isOnSubRoute) {
     return <Outlet />;
@@ -80,6 +88,24 @@ const DriverManagement = () => {
           <h3 className="management-title">View All Drivers</h3>
           <p className="management-description">Browse through all drivers in your system</p>
           <button className="management-button">View All</button>
+        </div>
+
+        <div className="management-card" onClick={handleDriverAllTimeAttendance}>
+          <div className="management-icon">
+            <i className="fas fa-calendar-check"></i>
+          </div>
+          <h3 className="management-title">All time Driver Attendance</h3>
+          <p className="management-description">View comprehensive driver working details and attendance</p>
+          <button className="management-button">View Attendance</button>
+        </div>
+
+        <div className="management-card" onClick={handleViewDriverAssignmentByDateRange}>
+          <div className="management-icon">
+            <i className="fas fa-calendar-alt"></i>
+          </div>
+          <h3 className="management-title">Show Driver Assignment By Date Range</h3>
+          <p className="management-description">View driver assignments within specific date range</p>
+          <button className="management-button">Search By Date</button>
         </div>
       </div>
       

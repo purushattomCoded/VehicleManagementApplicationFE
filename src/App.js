@@ -6,7 +6,10 @@ import HomePage from './pages/HomePage';
 import CreateVehicle from './pages/CreateVehicle';
 import CreateVehiclePage from './pages/CreateVehiclePage';
 import CreateDriverPage from './pages/CreateDriverPage';
+import CreateDriverAssignmentPage from './pages/CreateDriverAssignmentPage';
 import ViewDriverAssignmentPage from './pages/ViewDriverAssignmentPage';
+import ViewDriverAssignmentByDateRangePage from './pages/ViewDriverAssignmentByDateRangePage';
+import DriverAllTimeAttendancePage from './pages/DriverAllTimeAttendancePage';
 import AllDrivers from './pages/AllDrivers';
 import UpdateVehiclePage from './pages/UpdateVehiclePage';
 import ViewVehicleByNumberPage from './pages/ViewVehicleByNumberPage';
@@ -16,6 +19,7 @@ import ViewPage from './pages/ViewPage';
 import RangePage from './pages/RangePage';
 import VehicleManagement from './pages/VehicleManagement';
 import DriverManagement from './pages/DriverManagement';
+import DriverAssignment from './pages/DriverAssignment';
 import Reports from './pages/Reports';
 
 function App() {
@@ -32,8 +36,14 @@ function App() {
         <Route path="/DriverManagement" element={<DriverManagement />}>
           <Route path="create-driver" element={<CreateDriverPage />} />
           <Route path="view-driver-assignment" element={<ViewDriverAssignmentPage />} />
+          <Route path="ViewDriverAssignmentByDateRange" element={<ViewDriverAssignmentByDateRangePage />} />
           <Route path="all-drivers" element={<AllDrivers />} />
+          <Route path="driverAllTimeAtandance" element={<DriverAllTimeAttendancePage />} />
           {/* Other driver management sub-routes will be added here as needed */}
+        </Route>
+        <Route path="/DriverAssignment" element={<DriverAssignment />}>
+          <Route path="create-assignment" element={<CreateDriverAssignmentPage />} />
+          {/* Other driver assignment sub-routes will be added here as needed */}
         </Route>
         <Route path="/Reports" element={<Reports />}>
           <Route path="create" element={<CreatePage />} />

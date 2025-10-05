@@ -226,7 +226,7 @@ const ViewDriverAssignmentPage = () => {
                     </h3>
                   </div>
                   <div className="card-content" style={{ padding: '20px' }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '15px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '15px' }}>
                       <div className="info-row">
                         <span className="info-label" style={{ fontWeight: '600', color: '#4a5568' }}>
                           <i className="fas fa-car" style={{ marginRight: '8px', color: '#2C5EFF' }}></i>
@@ -267,7 +267,7 @@ const ViewDriverAssignmentPage = () => {
                       <div className="info-row">
                         <span className="info-label" style={{ fontWeight: '600', color: '#4a5568' }}>
                           <i className="fas fa-calendar-alt" style={{ marginRight: '8px', color: '#38b2ac' }}></i>
-                          Contract Start:
+                          Assignment Date:
                         </span>
                         <span className="info-value" style={{ 
                           fontWeight: '600', 
@@ -276,14 +276,47 @@ const ViewDriverAssignmentPage = () => {
                           padding: '4px 8px',
                           borderRadius: '6px'
                         }}>
-                          {formatDateForDisplay(assignment.contractStartDate)}
+                          {formatDateForDisplay(assignment.driverAssignmentDate)}
                         </span>
                       </div>
                       
                       <div className="info-row">
                         <span className="info-label" style={{ fontWeight: '600', color: '#4a5568' }}>
-                          <i className="fas fa-calendar-times" style={{ marginRight: '8px', color: '#ed8936' }}></i>
-                          Contract End:
+                          <i className="fas fa-money-bill-wave" style={{ marginRight: '8px', color: '#38a169' }}></i>
+                          Amount Given:
+                        </span>
+                        <span className="info-value" style={{ 
+                          fontWeight: '700', 
+                          color: '#38a169',
+                          background: '#f0fff4',
+                          padding: '4px 8px',
+                          borderRadius: '6px',
+                          fontSize: '1.1em'
+                        }}>
+                          ₹{assignment.givenAmountToDriver?.toLocaleString('en-IN') || '0'}
+                        </span>
+                      </div>
+                      
+                      <div className="info-row">
+                        <span className="info-label" style={{ fontWeight: '600', color: '#4a5568' }}>
+                          <i className="fas fa-map-marker-alt" style={{ marginRight: '8px', color: '#4299e1' }}></i>
+                          Start Location:
+                        </span>
+                        <span className="info-value" style={{ 
+                          fontWeight: '600', 
+                          color: '#4299e1',
+                          background: '#ebf8ff',
+                          padding: '4px 8px',
+                          borderRadius: '6px'
+                        }}>
+                          {assignment.driverAssignmentStartLocation}
+                        </span>
+                      </div>
+                      
+                      <div className="info-row">
+                        <span className="info-label" style={{ fontWeight: '600', color: '#4a5568' }}>
+                          <i className="fas fa-flag-checkered" style={{ marginRight: '8px', color: '#ed8936' }}></i>
+                          End Location:
                         </span>
                         <span className="info-value" style={{ 
                           fontWeight: '600', 
@@ -292,76 +325,45 @@ const ViewDriverAssignmentPage = () => {
                           padding: '4px 8px',
                           borderRadius: '6px'
                         }}>
-                          {formatDateForDisplay(assignment.contractEndDate)}
-                        </span>
-                      </div>
-                      
-                      <div className="info-row">
-                        <span className="info-label" style={{ fontWeight: '600', color: '#4a5568' }}>
-                          <i className="fas fa-clock" style={{ marginRight: '8px', color: '#9f7aea' }}></i>
-                          Contract Duration:
-                        </span>
-                        <span className="info-value" style={{ 
-                          fontWeight: '600', 
-                          color: '#9f7aea',
-                          background: '#faf5ff',
-                          padding: '4px 8px',
-                          borderRadius: '6px'
-                        }}>
-                          {(() => {
-                            const start = new Date(assignment.contractStartDate);
-                            const end = new Date(assignment.contractEndDate);
-                            const diffTime = Math.abs(end - start);
-                            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                            return `${diffDays} days`;
-                          })()}
+                          {assignment.driverAssignmentEndLocation}
                         </span>
                       </div>
                     </div>
                     
                     <div style={{ 
                       marginTop: '15px', 
-                      padding: '10px', 
+                      padding: '15px', 
                       background: '#f7fafc', 
                       borderRadius: '8px',
                       border: '1px solid #e2e8f0'
                     }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '5px' }}>
-                        <i className="fas fa-info-circle" style={{ color: '#4299e1' }}></i>
-                        <span style={{ fontWeight: '600', color: '#2d3748' }}>Contract Status:</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
+                        <i className="fas fa-route" style={{ color: '#4299e1' }}></i>
+                        <span style={{ fontWeight: '600', color: '#2d3748' }}>Trip Summary:</span>
                       </div>
-                      <span style={{
-                        display: 'inline-block',
-                        padding: '6px 12px',
-                        borderRadius: '20px',
-                        fontSize: '0.9em',
-                        fontWeight: '600',
-                        background: (() => {
-                          const now = new Date();
-                          const start = new Date(assignment.contractStartDate);
-                          const end = new Date(assignment.contractEndDate);
-                          if (now < start) return '#fef5e7';
-                          if (now > end) return '#fed7d7';
-                          return '#f0fff4';
-                        })(),
-                        color: (() => {
-                          const now = new Date();
-                          const start = new Date(assignment.contractStartDate);
-                          const end = new Date(assignment.contractEndDate);
-                          if (now < start) return '#ed8936';
-                          if (now > end) return '#e53e3e';
-                          return '#38a169';
-                        })()
-                      }}>
-                        {(() => {
-                          const now = new Date();
-                          const start = new Date(assignment.contractStartDate);
-                          const end = new Date(assignment.contractEndDate);
-                          if (now < start) return 'Upcoming';
-                          if (now > end) return 'Expired';
-                          return 'Active';
-                        })()}
-                      </span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '15px', flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <i className="fas fa-play" style={{ color: '#4299e1', fontSize: '0.8rem' }}></i>
+                          <span style={{ color: '#4a5568', fontSize: '0.9rem' }}>{assignment.driverAssignmentStartLocation}</span>
+                        </div>
+                        <div style={{ color: '#a0aec0', fontSize: '1.2rem' }}>→</div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <i className="fas fa-stop" style={{ color: '#ed8936', fontSize: '0.8rem' }}></i>
+                          <span style={{ color: '#4a5568', fontSize: '0.9rem' }}>{assignment.driverAssignmentEndLocation}</span>
+                        </div>
+                        <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <i className="fas fa-wallet" style={{ color: '#38a169', fontSize: '0.8rem' }}></i>
+                          <span style={{ 
+                            color: '#38a169', 
+                            fontWeight: '700',
+                            background: '#f0fff4',
+                            padding: '2px 6px',
+                            borderRadius: '4px'
+                          }}>
+                            ₹{assignment.givenAmountToDriver?.toLocaleString('en-IN') || '0'}
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
