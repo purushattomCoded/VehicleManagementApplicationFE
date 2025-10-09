@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { triggerpoint } from '../config';
 import { useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
 import './HomePage.css';
@@ -23,7 +24,7 @@ const AllDrivers = () => {
 
         // Otherwise fetch from API
         console.log('Attempting to fetch drivers from API...');
-        const response = await axios.get('http://localhost:5211/driver/getAllDriver');
+  const response = await axios.get(`${triggerpoint}/driver/getAllDriver`);
         
         console.log('API Response:', response.data);
         // Filter out drivers with null names

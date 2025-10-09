@@ -9,6 +9,7 @@ import CreateDriverPage from './pages/CreateDriverPage';
 import CreateDriverAssignmentPage from './pages/CreateDriverAssignmentPage';
 import ViewDriverAssignmentPage from './pages/ViewDriverAssignmentPage';
 import ViewDriverAssignmentByDateRangePage from './pages/ViewDriverAssignmentByDateRangePage';
+import ShowVehicleDriversPage from './pages/ShowVehicleDriversPage';
 import DriverAllTimeAttendancePage from './pages/DriverAllTimeAttendancePage';
 import AllDrivers from './pages/AllDrivers';
 import UpdateVehiclePage from './pages/UpdateVehiclePage';
@@ -37,6 +38,7 @@ function App() {
           <Route path="create-driver" element={<CreateDriverPage />} />
           <Route path="view-driver-assignment" element={<ViewDriverAssignmentPage />} />
           <Route path="ViewDriverAssignmentByDateRange" element={<ViewDriverAssignmentByDateRangePage />} />
+          <Route path="ShowVehicleDrivers" element={<ShowVehicleDriversPage />} />
           <Route path="all-drivers" element={<AllDrivers />} />
           <Route path="driverAllTimeAtandance" element={<DriverAllTimeAttendancePage />} />
           {/* Other driver management sub-routes will be added here as needed */}

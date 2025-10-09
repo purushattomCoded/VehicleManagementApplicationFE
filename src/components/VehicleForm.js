@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { triggerpoint } from '../config';
 import { createDailyVehicleInfo } from '../services/vehicleService';
 import './VehicleForm.css';
 
@@ -11,7 +12,7 @@ function VehicleNumberDropdown({ value, onChange }) {
   const dropdownRef = React.useRef();
 
   React.useEffect(() => {
-    fetch('http://localhost:5211/vehicle/get-list-of-vehicleNumbers')
+    fetch(`${triggerpoint}/vehicle/get-list-of-vehicleNumbers`)
       .then(res => res.json())
       .then(data => setVehicleOptions(data));
   }, []);

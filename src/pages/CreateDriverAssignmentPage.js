@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { triggerpoint } from '../config';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import './HomePage.css';
@@ -12,7 +13,7 @@ function VehicleDropdown({ value, onChange }) {
   const dropdownRef = useRef();
 
   useEffect(() => {
-    fetch('http://localhost:5211/vehicle/get-list-of-vehicleNumbers')
+    fetch(`${triggerpoint}/vehicle/get-list-of-vehicleNumbers`)
       .then(res => res.json())
       .then(data => setVehicleOptions(data))
       .catch(error => console.error('Error fetching vehicles:', error));
@@ -113,7 +114,7 @@ function DriverDropdown({ value, onChange }) {
   const dropdownRef = useRef();
 
   useEffect(() => {
-    fetch('http://localhost:5211/driver/getAlldriverNameAndLicenseNumberByUnderscoreSeparateString')
+    fetch(`${triggerpoint}/driver/getAlldriverNameAndLicenseNumberByUnderscoreSeparateString`)
       .then(res => res.json())
       .then(data => setDriverOptions(data))
       .catch(error => console.error('Error fetching drivers:', error));
@@ -244,7 +245,7 @@ const CreateDriverAssignmentPage = () => {
         givenAmountToDriver: parseInt(formData.givenAmountToDriver)
       };
 
-      const response = await axios.post('http://localhost:5211/driverAssignment/driverAssignment-create', submitData);
+  const response = await axios.post(`${triggerpoint}/driverAssignment/driverAssignment-create`, submitData);
       showNotification('Driver assignment created successfully!', 'success');
       setTimeout(() => {
         navigate('/DriverAssignment');

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { triggerpoint } from '../config';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import './HomePage.css';
@@ -49,7 +50,7 @@ const CreateVehiclePage = () => {
         loanAmount: parseInt(formData.loanAmount),
         emiAmount: parseInt(formData.emiAmount)
       };
-      const response = await axios.post('http://localhost:5211/vehicle/create-vehicle', submitData);
+  const response = await axios.post(`${triggerpoint}/vehicle/create-vehicle`, submitData);
       showNotification('Vehicle created successfully!', 'success');
       setTimeout(() => {
         navigate('/');

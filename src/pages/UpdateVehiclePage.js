@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { triggerpoint } from '../config';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import './HomePage.css';
@@ -42,7 +43,7 @@ const UpdateVehiclePage = () => {
     setLoading(true);
 
     try {
-      const response = await axios.put(`http://localhost:5211/vehicle/update-vehicle-by-number/${vehicleNumber}`, formData);
+      const response = await axios.put(`${triggerpoint}/vehicle/update-vehicle-by-number/${vehicleNumber}`, formData);
       showNotification('Vehicle updated successfully!', 'success');
       setTimeout(() => {
         navigate('/');

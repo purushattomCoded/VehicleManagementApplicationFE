@@ -1,4 +1,5 @@
 import React from 'react';
+import { triggerpoint } from '../config';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
 import './HomePage.css';
@@ -24,7 +25,7 @@ const DriverAssignment = () => {
 
   const handleViewAllAssignments = async () => {
     try {
-      const response = await axios.get('http://localhost:5211/driverAssignment/get-all-assignments');
+      const response = await axios.get(`${triggerpoint}/driverAssignment/get-all-assignments`);
       navigate('/DriverAssignment/all-assignments', { state: { assignments: response.data } });
     } catch (error) {
       console.error('Error fetching assignments:', error);

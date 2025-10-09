@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { triggerpoint } from '../config';
 import './HomePage.css';
 
 const CreateDriverPage = () => {
@@ -47,7 +48,7 @@ const CreateDriverPage = () => {
         driverYearsOfExperience: parseInt(formData.driverYearsOfExperience)
       };
 
-      const response = await axios.post('http://localhost:5211/driver/create-driver', submitData);
+  const response = await axios.post(`${triggerpoint}/driver/create-driver`, submitData);
       showNotification('Driver created successfully!', 'success');
       setTimeout(() => {
         navigate('/DriverManagement');
