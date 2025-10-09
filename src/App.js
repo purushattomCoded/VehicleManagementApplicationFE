@@ -37,14 +37,14 @@ function App() {
         <Route path="/DriverManagement" element={<DriverManagement />}>
           <Route path="create-driver" element={<CreateDriverPage />} />
           <Route path="view-driver-assignment" element={<ViewDriverAssignmentPage />} />
-          <Route path="ViewDriverAssignmentByDateRange" element={<ViewDriverAssignmentByDateRangePage />} />
-          <Route path="ShowVehicleDrivers" element={<ShowVehicleDriversPage />} />
           <Route path="all-drivers" element={<AllDrivers />} />
           <Route path="driverAllTimeAtandance" element={<DriverAllTimeAttendancePage />} />
           {/* Other driver management sub-routes will be added here as needed */}
         </Route>
         <Route path="/DriverAssignment" element={<DriverAssignment />}>
           <Route path="create-assignment" element={<CreateDriverAssignmentPage />} />
+          <Route path="ViewDriverAssignmentByDateRange" element={<ViewDriverAssignmentByDateRangePage />} />
+          <Route path="ShowVehicleDrivers" element={<ShowVehicleDriversPage />} />
           {/* Other driver assignment sub-routes will be added here as needed */}
         </Route>
         <Route path="/Reports" element={<Reports />}>

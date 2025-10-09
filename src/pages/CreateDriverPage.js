@@ -5,8 +5,23 @@ import { triggerpoint } from '../config';
 import './HomePage.css';
 
 const CreateDriverPage = () => {
-  console.log('CreateDriverPage is rendering - CHECK BROWSER CONSOLE');
+  console.log('🔧 CreateDriverPage loaded - triggerpoint:', triggerpoint);
   const navigate = useNavigate();
+
+  // Test API connectivity on page load
+  React.useEffect(() => {
+    const testConnection = async () => {
+      try {
+        console.log('🔍 Testing API connectivity...');
+        const response = await axios.get(`${triggerpoint}/driver/getAllDriver`);
+        console.log('✅ API connection test successful:', response.status);
+      } catch (error) {
+        console.error('❌ API connection test failed:', error.message);
+      }
+    };
+    testConnection();
+  }, []);
+
   const [formData, setFormData] = useState({
     driverName: '',
     driverLicenseNumber: '',
@@ -48,14 +63,25 @@ const CreateDriverPage = () => {
         driverYearsOfExperience: parseInt(formData.driverYearsOfExperience)
       };
 
-  const response = await axios.post(`${triggerpoint}/driver/create-driver`, submitData);
+      console.log('🚀 Submitting to:', `${triggerpoint}/driver/create-driver`);
+      console.log('📦 Data being sent:', submitData);
+      
+      const response = await axios.post(`${triggerpoint}/driver/create-driver`, submitData);
+      
+      console.log('✅ Success response:', response.data);
       showNotification('Driver created successfully!', 'success');
       setTimeout(() => {
         navigate('/DriverManagement');
       }, 1500);
     } catch (error) {
-      console.error('Error creating driver:', error);
-      showNotification('Error creating driver. Please try again.', 'error');
+      console.error('❌ Error creating driver:', error);
+      console.error('📋 Error details:', {
+        message: error.message,
+        status: error.response?.status,
+        data: error.response?.data,
+        headers: error.response?.headers
+      });
+      showNotification(`Error creating driver: ${error.response?.data?.message || error.message}`, 'error');
     } finally {
       setLoading(false);
     }

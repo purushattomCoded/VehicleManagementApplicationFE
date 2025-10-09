@@ -33,6 +33,14 @@ const DriverAssignment = () => {
     }
   };
 
+  const handleViewDriverAssignmentByDateRange = () => {
+    navigate('/DriverAssignment/ViewDriverAssignmentByDateRange');
+  };
+
+  const handleShowVehicleDrivers = () => {
+    navigate('/DriverAssignment/ShowVehicleDrivers');
+  };
+
   // If on sub-route, show only the nested content
   if (isOnSubRoute) {
     return <Outlet />;
@@ -81,6 +89,24 @@ const DriverAssignment = () => {
           <h3 className="management-title">View All Assignments</h3>
           <p className="management-description">Browse through all driver assignments</p>
           <button className="management-button">View All</button>
+        </div>
+
+        <div className="management-card" onClick={handleViewDriverAssignmentByDateRange}>
+          <div className="management-icon">
+            <i className="fas fa-calendar-alt"></i>
+          </div>
+          <h3 className="management-title">Show Driver Assignment By Date Range</h3>
+          <p className="management-description">View driver assignments within specific date range</p>
+          <button className="management-button">Search By Date</button>
+        </div>
+
+        <div className="management-card" onClick={handleShowVehicleDrivers}>
+          <div className="management-icon">
+            <i className="fas fa-truck-moving"></i>
+          </div>
+          <h3 className="management-title">Show Vehicle Drivers Details</h3>
+          <p className="management-description">View driver assignment details for specific vehicle by date range</p>
+          <button className="management-button">View Details</button>
         </div>
       </div>
       

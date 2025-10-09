@@ -269,7 +269,7 @@ const ViewDriverAssignmentByDateRangePage = () => {
       <div className="form-container" style={{ maxWidth: '1100px', width: '90%' }}>
         <div className="form-header">
           <h2 className="form-title">Show Driver Assignment By Date Range</h2>
-          <button className="back-button" onClick={() => navigate('/DriverManagement')}>
+          <button className="back-button" onClick={() => navigate('/DriverAssignment')}>
             <i className="fas fa-arrow-left"></i> Back
           </button>
         </div>
@@ -308,7 +308,7 @@ const ViewDriverAssignmentByDateRangePage = () => {
           </div>
           
           <div className="form-actions">
-            <button type="button" className="btn btn-secondary" onClick={() => navigate('/DriverManagement')}>
+            <button type="button" className="btn btn-secondary" onClick={() => navigate('/DriverAssignment')}>
               Cancel
             </button>
             <button type="submit" className="btn btn-primary" disabled={loading}>
