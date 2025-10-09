@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { triggerpoint } from '../config';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 // import './CreateVehicle.css';
@@ -35,7 +36,7 @@ const CreateVehicle = () => {
     setError('');
 
     try {
-      await axios.post('http://localhost:5211/vehicle/create-vehicle', form);
+  await axios.post(`${triggerpoint}/vehicle/create-vehicle`, form);
       navigate('/');
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to create vehicle');

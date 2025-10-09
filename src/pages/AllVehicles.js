@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { triggerpoint } from '../config';
 import { useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
 import './HomePage.css';
@@ -22,7 +23,7 @@ const AllVehicles = () => {
         }
 
         // Otherwise fetch from API
-        const response = await axios.get('http://localhost:5211/vehicle/get-list-of-vehicles');
+  const response = await axios.get(`${triggerpoint}/vehicle/get-list-of-vehicles`);
         setVehicles(response.data);
       } catch (error) {
         console.error('Error fetching vehicles:', error);

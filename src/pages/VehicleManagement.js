@@ -2,6 +2,7 @@ import React from 'react';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
 import './HomePage.css';
+import { triggerpoint } from '../config';
 
 const VehicleManagement = () => {
   const navigate = useNavigate();
@@ -24,7 +25,7 @@ const VehicleManagement = () => {
 
   const handleViewAllVehicles = async () => {
     try {
-      const response = await axios.get('http://localhost:5211/vehicle/get-list-of-vehicles');
+      const response = await axios.get(`${triggerpoint}/vehicle/get-list-of-vehicles`);
       navigate('/VehicleManagement/all-vehicles', { state: { vehicles: response.data } });
     } catch (error) {
       console.error('Error fetching vehicles:', error);

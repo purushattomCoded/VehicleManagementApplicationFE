@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { getVehicleInfoByDate } from '../services/vehicleService';
 import './VehicleInfo.css';
+import { triggerpoint } from '../config';
 
 const VehicleInfo = ({ navigate }) => {
   const [vehicleNumber, setVehicleNumber] = useState('');
@@ -16,7 +17,7 @@ const VehicleInfo = ({ navigate }) => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   React.useEffect(() => {
-    fetch('http://localhost:5211/vehicle/get-list-of-vehicleNumbers')
+    fetch(`${triggerpoint}/vehicle/get-list-of-vehicleNumbers`)
       .then(res => res.json())
       .then(data => setVehicleOptions(data));
   }, []);

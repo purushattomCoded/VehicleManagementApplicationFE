@@ -67,6 +67,10 @@
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     padding: 40px;
     width: 320px;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     transition: all 0.3s ease;
     cursor: pointer;
     text-align: center;

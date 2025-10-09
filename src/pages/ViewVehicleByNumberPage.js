@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import './HomePage.css';
+import { triggerpoint } from '../config';
 
 const ViewVehicleByNumberPage = () => {
   const navigate = useNavigate();
@@ -40,7 +40,7 @@ const ViewVehicleByNumberPage = () => {
     setLoading(true);
 
     try {
-      const response = await axios.get(`http://localhost:5211/vehicle/get-vehicle-by-number?vehicleNumber=${vehicleNumber}`);
+      const response = await axios.get(`${triggerpoint}/vehicle/get-vehicle-by-number?vehicleNumber=${vehicleNumber}`);
       setVehicleData(response.data);
       showNotification('Vehicle information retrieved successfully!', 'success');
     } catch (error) {

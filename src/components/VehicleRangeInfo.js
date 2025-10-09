@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { getVehicleInfoByDateRange } from '../services/vehicleService';
 import './VehicleRangeInfo.css';
+import { triggerpoint } from '../config';
 
 const VehicleRangeInfo = ({ navigate }) => {
   const [vehicleNumber, setVehicleNumber] = useState('');
@@ -20,7 +21,7 @@ const VehicleRangeInfo = ({ navigate }) => {
   const [loading, setLoading] = useState(false);
   const [expandedDate, setExpandedDate] = useState(null);
   React.useEffect(() => {
-    fetch('http://localhost:5211/vehicle/get-list-of-vehicleNumbers')
+    fetch(`${triggerpoint}/vehicle/get-list-of-vehicleNumbers`)
       .then(res => res.json())
       .then(data => setVehicleOptions(data));
   }, []);
