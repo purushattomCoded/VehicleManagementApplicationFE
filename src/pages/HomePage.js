@@ -19,9 +19,9 @@ const HomePage = () => {
 
   return (
     <div className="landing-page">
-      <h1 className="hero-title">Vehicle Information Manager</h1>
+      <h1 className="hero-title">Intelligent Transport Management System</h1>
       <p className="hero-subtitle">
-        Effortlessly update and access your vehicle details with our simple, modern interface
+        Power your transport operations with real-time data driven intelligence and a modern, simple interface.
       </p>
       
       <div className="action-buttons">

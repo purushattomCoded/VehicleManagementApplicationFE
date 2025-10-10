@@ -102,6 +102,14 @@ const VehicleForm = ({ onCreated, navigate }) => {
   };
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [notification, setNotification] = useState({ show: false, message: '', type: '' });
+
+  const showNotification = (message, type) => {
+    setNotification({ show: true, message, type });
+    setTimeout(() => {
+      setNotification({ show: false, message: '', type: '' });
+    }, 3000);
+  };
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -130,9 +138,19 @@ const VehicleForm = ({ onCreated, navigate }) => {
         rechargeDTOS: form.rechargeDTOS,
       };
       await createDailyVehicleInfo(payload);
+      showNotification('Vehicle Expense Is Submitted', 'success');
       onCreated && onCreated();
+      
+      // Reset form after successful submission
+      setForm({
+        vehicleNumber: '',
+        date: '',
+        partsformaintanance: [{ sparePartName: '', cost: '' }],
+        rechargeDTOS: [{ rechargeEntityName: '', rechargeAmount: '' }],
+      });
     } catch (err) {
       setError('Failed to create vehicle info');
+      showNotification('Failed to submit vehicle expense', 'error');
     }
     setLoading(false);
   };
@@ -141,7 +159,7 @@ const VehicleForm = ({ onCreated, navigate }) => {
     <div className="vehicle-form-bg">
       <form className="vehicle-form-card" onSubmit={handleSubmit}>
         <div className="form-header">
-          <h2 className="form-title">Create Daily Vehicle Info</h2>
+          <h2 className="form-title">Create Daily Expense Info for Vehicle</h2>
           {navigate && (
             <button type="button" className="back-button" onClick={() => navigate('/Reports')}>
               <i className="fas fa-arrow-left"></i> Back
@@ -192,9 +210,49 @@ const VehicleForm = ({ onCreated, navigate }) => {
           ))}
           <button type="button" className="vehicle-form-add-btn" onClick={() => handleAddRow('rechargeDTOS', { rechargeEntityName: '', rechargeAmount: '' })}>Add Recharge</button>
         </div>
-        <button type="submit" className="vehicle-form-submit-btn" disabled={loading}>Submit</button>
+        <button type="submit" className="vehicle-form-submit-btn" disabled={loading}>
+          {loading ? 'Submitting...' : 'Submit'}
+        </button>
         {error && <div className="vehicle-form-error">{error}</div>}
+        
+        {/* Notification Popup */}
+        {notification.show && (
+          <div className={`notification ${notification.type} show`} style={{
+            position: 'fixed',
+            top: '20px',
+            right: '20px',
+            background: notification.type === 'success' ? '#4CAF50' : '#f44336',
+            color: 'white',
+            padding: '15px 25px',
+            borderRadius: '8px',
+            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
+            zIndex: 1000,
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+            fontSize: '16px',
+            fontWeight: '500',
+            animation: 'slideIn 0.3s ease-out',
+            maxWidth: '400px'
+          }}>
+            <i className={`fas ${notification.type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}`}></i>
+            <span>{notification.message}</span>
+          </div>
+        )}
       </form>
+      
+      <style>{`
+        @keyframes slideIn {
+          from {
+            transform: translateX(100%);
+            opacity: 0;
+          }
+          to {
+            transform: translateX(0);
+            opacity: 1;
+          }
+        }
+      `}</style>
     </div>
   );
 };
