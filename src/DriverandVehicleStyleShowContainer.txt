@@ -1,0 +1,116 @@
+// DriverandVehicleStyleShowContainer.txt
+// This file contains the dropdown container styling code for showing Available Drivers and Available Vehicles lists
+
+{/* Dropdown Lists Display Section */}
+{(driverOptions.length > 0 || vehicleNumbers.length > 0) && (
+  <div style={{
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+    gap: '20px',
+    marginBottom: '20px',
+    padding: '15px',
+    background: '#f8fafc',
+    borderRadius: '8px',
+    border: '1px solid #e2e8f0'
+  }}>
+    {/* Available Drivers List */}
+    {driverOptions.length > 0 && (
+      <div>
+        <h4 style={{
+          margin: '0 0 12px 0',
+          color: '#4299e1',
+          fontSize: '16px',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px'
+        }}>
+          <i className="fas fa-users"></i>
+          Available Drivers ({driverOptions.length})
+        </h4>
+        <div style={{
+          maxHeight: '200px',
+          overflowY: 'auto',
+          background: 'white',
+          borderRadius: '6px',
+          border: '1px solid #d1d5db',
+          padding: '8px'
+        }}>
+          {driverOptions.map((driver, index) => (
+            <div
+              key={driver}
+              style={{
+                padding: '6px 8px',
+                fontSize: '13px',
+                borderBottom: index < driverOptions.length - 1 ? '1px solid #f3f4f6' : 'none',
+                color: selectedDriver === driver ? '#059669' : '#374151',
+                background: selectedDriver === driver ? '#f0fdf4' : 'transparent',
+                fontWeight: selectedDriver === driver ? '600' : '400'
+              }}
+            >
+              {formatDriverDisplay(driver)}
+              {selectedDriver === driver && (
+                <i className="fas fa-check" style={{float: 'right', color: '#059669'}}></i>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {/* Available Vehicles List */}
+    {vehicleNumbers.length > 0 && (
+      <div>
+        <h4 style={{
+          margin: '0 0 12px 0',
+          color: '#059669',
+          fontSize: '16px',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px'
+        }}>
+          <i className="fas fa-car"></i>
+          Available Vehicles ({vehicleNumbers.length})
+        </h4>
+        <div style={{
+          maxHeight: '200px',
+          overflowY: 'auto',
+          background: 'white',
+          borderRadius: '6px',
+          border: '1px solid #d1d5db',
+          padding: '8px'
+        }}>
+          {vehicleNumbers.map((vehicle, index) => (
+            <div
+              key={vehicle}
+              style={{
+                padding: '6px 8px',
+                fontSize: '13px',
+                borderBottom: index < vehicleNumbers.length - 1 ? '1px solid #f3f4f6' : 'none',
+                color: selectedVehicleNumber === vehicle ? '#dc2626' : '#374151',
+                background: selectedVehicleNumber === vehicle ? '#fef2f2' : 'transparent',
+                fontWeight: selectedVehicleNumber === vehicle ? '600' : '400'
+              }}
+            >
+              {vehicle}
+              {selectedVehicleNumber === vehicle && (
+                <i className="fas fa-check" style={{float: 'right', color: '#dc2626'}}></i>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+)}
+
+// Instructions for usage:
+// 1. Place this code after the form fields and before the form actions
+// 2. Make sure you have the following state variables:
+//    - driverOptions (array)
+//    - vehicleNumbers (array) 
+//    - selectedDriver (string)
+//    - selectedVehicleNumber (string)
+// 3. Make sure you have the formatDriverDisplay function defined
+// 4. This creates a responsive grid layout showing available options
+// 5. Selected items are highlighted with different colors and checkmarks
+// 6. Each list is scrollable with a max height of 200px

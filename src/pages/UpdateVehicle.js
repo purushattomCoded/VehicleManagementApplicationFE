@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../components/VehicleForm.css';
+import { triggerpoint } from '../config';
 import vehicleService from '../services/vehicleService';
 
 const UpdateVehicle = () => {
@@ -12,7 +13,7 @@ const UpdateVehicle = () => {
   const inputRef = useRef();
   const dropdownRef = useRef();
   useEffect(() => {
-    fetch('http://localhost:5211/vehicle/get-list-of-vehicleNumbers')
+    fetch(`${triggerpoint}/vehicle/get-list-of-vehicleNumbers`)
       .then(res => res.json())
       .then(data => setVehicleOptions(data));
   }, []);

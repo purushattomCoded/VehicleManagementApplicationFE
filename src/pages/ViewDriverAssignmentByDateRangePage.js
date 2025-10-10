@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
+import { triggerpoint } from '../config';
 import './HomePage.css';
 
 // Driver Dropdown Component
@@ -14,7 +15,7 @@ function DriverDropdown({ value, onChange }) {
   const dropdownRef = useRef();
 
   useEffect(() => {
-    fetch('http://localhost:5211/driver/getAlldriverNameAndLicenseNumberByUnderscoreSeparateString')
+    fetch(`${triggerpoint}/driver/getAlldriverNameAndLicenseNumberByUnderscoreSeparateString`)
       .then(res => res.json())
       .then(data => setDriverOptions(data))
       .catch(error => console.error('Error fetching drivers:', error));
@@ -231,6 +232,36 @@ const ViewDriverAssignmentByDateRangePage = () => {
     }
   };
 
+  const handleDeleteAssignment = async (assignment) => {
+    try {
+      // Construct parameters from assignment data
+      const driverNameAndLicense = `${assignmentData.driverResponseDTO?.driverName}_${assignmentData.driverResponseDTO?.driverLicenseNumber}`;
+      const vehicleNumber = assignment.vehicleNumber;
+      const assignmentDate = assignment.driverAssignmentDate;
+
+      // Make API call to delete assignment
+      const response = await axios.delete(
+        `${triggerpoint}/driverAssignment/delete-driverAssignment-by-driverName-driverLicense-vehicleNumber?driverName_driverLicense=${driverNameAndLicense}&vehicleNumber=${vehicleNumber}&date=${assignmentDate}`
+      );
+
+      if (response.status === 200) {
+        showNotification('Assignment deleted successfully!', 'success');
+        
+        // Update the assignment data by removing the deleted assignment
+        setAssignmentData(prevData => ({
+          ...prevData,
+          driverAssignmentWithoutDriverDTOList: prevData.driverAssignmentWithoutDriverDTOList.filter(
+            (item, index) => item !== assignment
+          )
+        }));
+      }
+    } catch (error) {
+      console.error('Error deleting assignment:', error);
+      const errorMessage = error.response?.data?.message || 'Failed to delete assignment. Please try again.';
+      showNotification(errorMessage, 'error');
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!driverNameLicense) {
@@ -253,7 +284,7 @@ const ViewDriverAssignmentByDateRangePage = () => {
     setLoading(true);
     setError('');
     try {
-      const response = await axios.get(`http://localhost:5211/driverAssignment/get-driverAssignmentDetails-by-driver-and-byDateRange?driverName_driverLicense=${encodeURIComponent(driverNameLicense)}&selectStartDate=${startDate}&selectEndDate=${endDate}`);
+      const response = await axios.get(`${triggerpoint}/driverAssignment/get-driverAssignmentDetails-by-driver-and-byDateRange?driverName_driverLicense=${encodeURIComponent(driverNameLicense)}&selectStartDate=${startDate}&selectEndDate=${endDate}`);
       setAssignmentData(response.data);
       showNotification('Driver assignment details retrieved successfully!', 'success');
     } catch (error) {
@@ -475,6 +506,17 @@ const ViewDriverAssignmentByDateRangePage = () => {
                               {assignmentData.driverResponseDTO?.phoneNumber || 'N/A'}
                             </span>
                           </div>
+                          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                            <span style={{ color: '#4a5568', fontWeight: '500' }}>Aadhaar Number:</span>
+                            <span style={{ 
+                              color: '#2d3748', 
+                              fontWeight: '600',
+                              fontFamily: 'monospace'
+                            }}>
+                              {assignmentData.driverResponseDTO?.driverAadhaarNumber && assignmentData.driverResponseDTO?.driverAadhaarNumber !== 0 ? 
+                                assignmentData.driverResponseDTO.driverAadhaarNumber.toString().replace(/(.{4})/g, '$1 ').trim() : 'N/A'}
+                            </span>
+                          </div>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                             <span style={{ color: '#4a5568', fontWeight: '500' }}>Address:</span>
                             <span style={{ 
@@ -556,6 +598,17 @@ const ViewDriverAssignmentByDateRangePage = () => {
                             </div>
                           </div>
                           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                            <span style={{ color: '#4a5568', fontWeight: '500' }}>Advance Amount:</span>
+                            <span style={{ 
+                              color: '#ed8936', 
+                              fontWeight: '700',
+                              fontSize: '1.1rem'
+                            }}>
+                              {assignmentData.driverResponseDTO?.driverAdvanceAmount ? 
+                                `₹${assignmentData.driverResponseDTO.driverAdvanceAmount.toLocaleString('en-IN')}` : '₹0'}
+                            </span>
+                          </div>
+                          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                             <span style={{ color: '#4a5568', fontWeight: '500' }}>Salary Date:</span>
                             <span style={{ color: '#2d3748', fontWeight: '600' }}>
                               {formatDateForDisplay(assignmentData.driverResponseDTO?.driverSalaryDate)}
@@ -591,6 +644,25 @@ const ViewDriverAssignmentByDateRangePage = () => {
                             }}>
                               {assignmentData.driverResponseDTO?.driverBankAccount ? 
                                 assignmentData.driverResponseDTO.driverBankAccount.replace(/(.{4})/g, '$1 ') : 'N/A'}
+                            </span>
+                          </div>
+                          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                            <span style={{ color: '#4a5568', fontWeight: '500' }}>Bank Name:</span>
+                            <span style={{ 
+                              color: '#2d3748', 
+                              fontWeight: '600'
+                            }}>
+                              {assignmentData.driverResponseDTO?.driverBankName || 'N/A'}
+                            </span>
+                          </div>
+                          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                            <span style={{ color: '#4a5568', fontWeight: '500' }}>IFSC Code:</span>
+                            <span style={{ 
+                              color: '#2d3748', 
+                              fontWeight: '600',
+                              fontFamily: 'monospace'
+                            }}>
+                              {assignmentData.driverResponseDTO?.getDriverBankAccountIFSCcode || 'N/A'}
                             </span>
                           </div>
                           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -709,24 +781,55 @@ const ViewDriverAssignmentByDateRangePage = () => {
                             </div>
                           )}
                         </div>
-                        <div style={{ 
-                          background: '#f0fff4',
-                          color: '#38a169',
-                          padding: '8px 15px',
-                          borderRadius: '20px',
-                          fontWeight: '700',
-                          fontSize: '1.1em',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          alignItems: 'center',
-                          border: '1px solid #c6f6d5'
-                        }}>
-                          <div style={{ fontSize: '0.75rem', opacity: '0.8', marginBottom: '2px' }}>
-                            Given Money To Driver
+                        <div style={{ display: 'flex', gap: '15px', alignItems: 'center' }}>
+                          <div style={{ 
+                            background: '#f0fff4',
+                            color: '#38a169',
+                            padding: '8px 15px',
+                            borderRadius: '20px',
+                            fontWeight: '700',
+                            fontSize: '1.1em',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            border: '1px solid #c6f6d5'
+                          }}>
+                            <div style={{ fontSize: '0.75rem', opacity: '0.8', marginBottom: '2px' }}>
+                              Given Money To Driver
+                            </div>
+                            <div>
+                              {formatCurrency(assignment.givenAmountToDriver)}
+                            </div>
                           </div>
-                          <div>
-                            {formatCurrency(assignment.givenAmountToDriver)}
-                          </div>
+                          <button
+                            onClick={() => handleDeleteAssignment(assignment)}
+                            style={{
+                              background: 'linear-gradient(135deg, #ff6b6b, #d63031)',
+                              color: 'white',
+                              border: 'none',
+                              borderRadius: '8px',
+                              padding: '10px 15px',
+                              fontSize: '14px',
+                              fontWeight: '600',
+                              cursor: 'pointer',
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '8px',
+                              boxShadow: '0 3px 10px rgba(214, 48, 49, 0.3)',
+                              transition: 'all 0.3s ease'
+                            }}
+                            onMouseEnter={(e) => {
+                              e.target.style.transform = 'translateY(-2px)';
+                              e.target.style.boxShadow = '0 5px 15px rgba(214, 48, 49, 0.4)';
+                            }}
+                            onMouseLeave={(e) => {
+                              e.target.style.transform = 'translateY(0)';
+                              e.target.style.boxShadow = '0 3px 10px rgba(214, 48, 49, 0.3)';
+                            }}
+                          >
+                            <i className="fas fa-trash-alt"></i>
+                            Delete
+                          </button>
                         </div>
                       </div>
                       

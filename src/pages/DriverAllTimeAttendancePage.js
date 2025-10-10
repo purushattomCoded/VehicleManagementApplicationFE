@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
+import { triggerpoint } from '../config';
 import './HomePage.css';
 
 // Driver Dropdown Component
@@ -14,7 +15,7 @@ function DriverDropdown({ value, onChange }) {
   const dropdownRef = useRef();
 
   useEffect(() => {
-    fetch('http://localhost:5211/driver/getAlldriverNameAndLicenseNumberByUnderscoreSeparateString')
+    fetch(`${triggerpoint}/driver/getAlldriverNameAndLicenseNumberByUnderscoreSeparateString`)
       .then(res => res.json())
       .then(data => setDriverOptions(data))
       .catch(error => console.error('Error fetching drivers:', error));
@@ -230,7 +231,7 @@ const DriverAllTimeAttendancePage = () => {
     setLoading(true);
 
     try {
-      const response = await axios.get(`http://localhost:5211/driverAssignment/get-allTime-driverAssignmentDetails-by-driver?driverName_driverLicense=${encodeURIComponent(driverNameLicense)}`);
+      const response = await axios.get(`${triggerpoint}/driverAssignment/get-allTime-driverAssignmentDetails-by-driver?driverName_driverLicense=${encodeURIComponent(driverNameLicense)}`);
       setAttendanceData(response.data);
       showNotification('Driver working details retrieved successfully!', 'success');
     } catch (error) {
@@ -430,6 +431,17 @@ const DriverAllTimeAttendancePage = () => {
                               {attendanceData.driverResponseDTO?.phoneNumber || 'N/A'}
                             </span>
                           </div>
+                          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                            <span style={{ color: '#4a5568', fontWeight: '500' }}>Aadhaar Number:</span>
+                            <span style={{ 
+                              color: '#2d3748', 
+                              fontWeight: '600',
+                              fontFamily: 'monospace'
+                            }}>
+                              {attendanceData.driverResponseDTO?.driverAadhaarNumber && attendanceData.driverResponseDTO?.driverAadhaarNumber !== 0 ? 
+                                attendanceData.driverResponseDTO.driverAadhaarNumber.toString().replace(/(.{4})/g, '$1 ').trim() : 'N/A'}
+                            </span>
+                          </div>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                             <span style={{ color: '#4a5568', fontWeight: '500' }}>Address:</span>
                             <span style={{ 
@@ -511,6 +523,17 @@ const DriverAllTimeAttendancePage = () => {
                             </div>
                           </div>
                           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                            <span style={{ color: '#4a5568', fontWeight: '500' }}>Advance Amount:</span>
+                            <span style={{ 
+                              color: '#ed8936', 
+                              fontWeight: '700',
+                              fontSize: '1.1rem'
+                            }}>
+                              {attendanceData.driverResponseDTO?.driverAdvanceAmount ? 
+                                `₹${attendanceData.driverResponseDTO.driverAdvanceAmount.toLocaleString('en-IN')}` : '₹0'}
+                            </span>
+                          </div>
+                          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                             <span style={{ color: '#4a5568', fontWeight: '500' }}>Salary Date:</span>
                             <span style={{ color: '#2d3748', fontWeight: '600' }}>
                               {formatDateForDisplay(attendanceData.driverResponseDTO?.driverSalaryDate)}
@@ -546,6 +569,25 @@ const DriverAllTimeAttendancePage = () => {
                             }}>
                               {attendanceData.driverResponseDTO?.driverBankAccount ? 
                                 attendanceData.driverResponseDTO.driverBankAccount.replace(/(.{4})/g, '$1 ') : 'N/A'}
+                            </span>
+                          </div>
+                          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                            <span style={{ color: '#4a5568', fontWeight: '500' }}>Bank Name:</span>
+                            <span style={{ 
+                              color: '#2d3748', 
+                              fontWeight: '600'
+                            }}>
+                              {attendanceData.driverResponseDTO?.driverBankName || 'N/A'}
+                            </span>
+                          </div>
+                          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                            <span style={{ color: '#4a5568', fontWeight: '500' }}>IFSC Code:</span>
+                            <span style={{ 
+                              color: '#2d3748', 
+                              fontWeight: '600',
+                              fontFamily: 'monospace'
+                            }}>
+                              {attendanceData.driverResponseDTO?.getDriverBankAccountIFSCcode || 'N/A'}
                             </span>
                           </div>
                           <div style={{ display: 'flex', justifyContent: 'space-between' }}>

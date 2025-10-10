@@ -19,10 +19,6 @@ const DriverManagement = () => {
     navigate('/DriverManagement/update-driver');
   };
 
-  const handleViewDriverAssignment = () => {
-    navigate('/DriverManagement/view-driver-assignment');
-  };
-
   const handleViewAllDrivers = async () => {
     try {
       const response = await axios.get(`${triggerpoint}/driver/getAllDriver`);
@@ -37,7 +33,13 @@ const DriverManagement = () => {
     navigate('/DriverManagement/driverAllTimeAtandance');
   };
 
+  const handleViewDriverAssignmentByDateRange = () => {
+    navigate('/DriverManagement/ViewDriverAssignmentByDateRange');
+  };
 
+  const handleDeleteDriver = () => {
+    navigate('/DriverManagement/delete-driver');
+  };
 
   // If on sub-route, show only the nested content
   if (isOnSubRoute) {
@@ -71,15 +73,6 @@ const DriverManagement = () => {
           <button className="management-button">Update Now</button>
         </div>
         
-        <div className="management-card" onClick={handleViewDriverAssignment}>
-          <div className="management-icon">
-            <i className="fas fa-search"></i>
-          </div>
-          <h3 className="management-title">View Driver Assignment</h3>
-          <p className="management-description">Get driver assignment details by driver selection</p>
-          <button className="management-button">Search Now</button>
-        </div>
-        
         <div className="management-card" onClick={handleViewAllDrivers}>
           <div className="management-icon">
             <i className="fas fa-list"></i>
@@ -98,6 +91,23 @@ const DriverManagement = () => {
           <button className="management-button">View Attendance</button>
         </div>
 
+        <div className="management-card" onClick={handleViewDriverAssignmentByDateRange}>
+          <div className="management-icon">
+            <i className="fas fa-calendar-alt"></i>
+          </div>
+          <h3 className="management-title">Show Driver Attendance By Date Range</h3>
+          <p className="management-description">View driver assignments within specific date range</p>
+          <button className="management-button">Search By Date</button>
+        </div>
+
+        <div className="management-card" onClick={handleDeleteDriver}>
+          <div className="management-icon">
+            <i className="fas fa-trash-alt"></i>
+          </div>
+          <h3 className="management-title">Delete Driver</h3>
+          <p className="management-description">Remove a driver from your system permanently</p>
+          <button className="management-button">Delete Driver</button>
+        </div>
 
       </div>
       

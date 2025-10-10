@@ -1,7 +1,197 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { triggerpoint } from '../config';
+
+// Vehicle Number Dropdown Component
+function VehicleNumberDropdown({ value, onChange }) {
+  const [vehicleOptions, setVehicleOptions] = useState([]);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [dataLoaded, setDataLoaded] = useState(false);
+  const inputRef = useRef();
+  const dropdownRef = useRef();
+
+  const loadVehicleNumbers = async () => {
+    if (dataLoaded) return;
+    
+    setLoading(true);
+    try {
+      const response = await fetch(`${triggerpoint}/vehicle/get-list-of-vehicleNumbers`);
+      const data = await response.json();
+      setVehicleOptions(data.sort()); // Sort vehicle numbers alphabetically
+      setDataLoaded(true);
+    } catch (err) {
+      console.error('Error fetching vehicle numbers:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setDropdownOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const filteredOptions = vehicleOptions.filter(option =>
+    option.toLowerCase().includes(value.toLowerCase())
+  ).sort(); // Sort filtered results
+
+  const handleSelect = (option) => {
+    onChange(option);
+    setDropdownOpen(false);
+  };
+
+  const handleInputChange = (e) => {
+    onChange(e.target.value);
+    if (e.target.value && !dataLoaded) {
+      loadVehicleNumbers();
+    }
+    setDropdownOpen(true);
+  };
+
+  const handleSelectButtonClick = async () => {
+    await loadVehicleNumbers();
+    setDropdownOpen(true);
+    inputRef.current?.focus();
+  };
+
+  return (
+    <div ref={dropdownRef} style={{ position: 'relative' }}>
+      <div style={{ display: 'flex', gap: '10px', alignItems: 'stretch' }}>
+        <input
+          ref={inputRef}
+          type="text"
+          className="form-control"
+          value={value}
+          onChange={handleInputChange}
+          placeholder="Type vehicle number or click 'Select Vehicle' to browse..."
+          autoComplete="off"
+          required
+          style={{ flex: 1 }}
+        />
+        <button
+          type="button"
+          onClick={handleSelectButtonClick}
+          disabled={loading}
+          style={{
+            background: 'linear-gradient(135deg, #4CAF50, #45a049)',
+            color: 'white',
+            border: 'none',
+            borderRadius: '6px',
+            padding: '0 20px',
+            fontSize: '14px',
+            fontWeight: '600',
+            cursor: loading ? 'not-allowed' : 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            boxShadow: '0 2px 8px rgba(76, 175, 80, 0.3)',
+            transition: 'all 0.3s ease',
+            opacity: loading ? 0.7 : 1,
+            minWidth: '140px',
+            justifyContent: 'center'
+          }}
+          onMouseEnter={(e) => {
+            if (!loading) {
+              e.target.style.transform = 'translateY(-1px)';
+              e.target.style.boxShadow = '0 4px 12px rgba(76, 175, 80, 0.4)';
+            }
+          }}
+          onMouseLeave={(e) => {
+            if (!loading) {
+              e.target.style.transform = 'translateY(0)';
+              e.target.style.boxShadow = '0 2px 8px rgba(76, 175, 80, 0.3)';
+            }
+          }}
+        >
+          <i className={`fas ${loading ? 'fa-spinner fa-spin' : 'fa-car'}`}></i>
+          {loading ? 'Loading...' : 'Select Vehicle'}
+        </button>
+      </div>
+      
+      {dropdownOpen && (
+        <div style={{
+          position: 'absolute',
+          top: '100%',
+          left: 0,
+          right: 0,
+          maxHeight: '200px',
+          overflowY: 'auto',
+          backgroundColor: 'white',
+          border: '1px solid #ddd',
+          borderRadius: '4px',
+          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
+          zIndex: 1000,
+          marginTop: '5px'
+        }}>
+          {loading ? (
+            <div style={{ 
+              padding: '20px', 
+              textAlign: 'center', 
+              color: '#666',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '10px'
+            }}>
+              <i className="fas fa-spinner fa-spin"></i>
+              Loading vehicle numbers...
+            </div>
+          ) : filteredOptions.length > 0 ? (
+            <>
+              <div style={{
+                padding: '8px 12px',
+                backgroundColor: '#f8f9fa',
+                borderBottom: '1px solid #dee2e6',
+                fontSize: '12px',
+                color: '#6c757d',
+                fontWeight: '600'
+              }}>
+                {filteredOptions.length} vehicle{filteredOptions.length > 1 ? 's' : ''} found
+              </div>
+              {filteredOptions.map((option, index) => (
+                <div
+                  key={index}
+                  onClick={() => handleSelect(option)}
+                  style={{
+                    padding: '12px',
+                    cursor: 'pointer',
+                    borderBottom: index < filteredOptions.length - 1 ? '1px solid #eee' : 'none',
+                    backgroundColor: 'white',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px'
+                  }}
+                  onMouseEnter={(e) => e.target.style.backgroundColor = '#f5f7fa'}
+                  onMouseLeave={(e) => e.target.style.backgroundColor = 'white'}
+                >
+                  <i className="fas fa-truck" style={{ color: '#4CAF50', fontSize: '14px' }}></i>
+                  <span style={{ fontWeight: '500' }}>{option}</span>
+                </div>
+              ))}
+            </>
+          ) : (
+            <div style={{ 
+              padding: '20px', 
+              color: '#666', 
+              fontStyle: 'italic',
+              textAlign: 'center'
+            }}>
+              <i className="fas fa-search" style={{ marginRight: '8px' }}></i>
+              No vehicle numbers found matching "{value}"
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
 
 const ViewVehicleByNumberPage = () => {
   const navigate = useNavigate();
@@ -65,13 +255,9 @@ const ViewVehicleByNumberPage = () => {
         <div className="form-grid">
           <div className="form-group">
             <label htmlFor="searchVehicleNumber">Vehicle Number</label>
-            <input
-              type="text"
-              id="searchVehicleNumber"
-              className="form-control"
+            <VehicleNumberDropdown
               value={vehicleNumber}
-              onChange={(e) => setVehicleNumber(e.target.value)}
-              required
+              onChange={setVehicleNumber}
             />
           </div>
         </div>
@@ -122,7 +308,7 @@ const ViewVehicleByNumberPage = () => {
             </div>
             <div className="info-item">
               <div className="info-label">Chassis Number</div>
-              <div className="info-value">{vehicleData.chasisNumber}</div>
+              <div className="info-value">{vehicleData.chassisNumber || 'N/A'}</div>
             </div>
             <div className="info-item">
               <div className="info-label">RC Number</div>

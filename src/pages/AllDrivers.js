@@ -258,6 +258,17 @@ const AllDrivers = () => {
                               </span>
                             </div>
                             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                              <span style={{ color: '#4a5568', fontWeight: '500' }}>Aadhaar:</span>
+                              <span style={{ 
+                                color: '#2d3748', 
+                                fontWeight: '600',
+                                fontFamily: 'monospace'
+                              }}>
+                                {driver.driverAadhaarNumber && driver.driverAadhaarNumber !== 0 ? 
+                                  driver.driverAadhaarNumber.toString().replace(/(.{4})/g, '$1 ').trim() : 'N/A'}
+                              </span>
+                            </div>
+                            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                               <span style={{ color: '#4a5568', fontWeight: '500' }}>Phone:</span>
                               <span style={{ color: '#2d3748', fontWeight: '600' }}>
                                 {driver.phoneNumber || 'N/A'}
@@ -304,6 +315,16 @@ const AllDrivers = () => {
                                 fontSize: '1.1rem'
                               }}>
                                 {formatCurrency(driver.driverSalary || 0)}
+                              </span>
+                            </div>
+                            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                              <span style={{ color: '#4a5568', fontWeight: '500' }}>Advance Amount:</span>
+                              <span style={{ 
+                                color: '#ed8936', 
+                                fontWeight: '700',
+                                fontSize: '1.1rem'
+                              }}>
+                                {formatCurrency(driver.driverAdvanceAmount || 0)}
                               </span>
                             </div>
                             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -364,6 +385,25 @@ const AllDrivers = () => {
                               }}>
                                 {driver.driverBankAccount ? 
                                   driver.driverBankAccount.replace(/(.{4})/g, '$1 ') : 'N/A'}
+                              </span>
+                            </div>
+                            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                              <span style={{ color: '#4a5568', fontWeight: '500' }}>Bank Name:</span>
+                              <span style={{ 
+                                color: '#2d3748', 
+                                fontWeight: '600'
+                              }}>
+                                {driver.driverBankName || 'N/A'}
+                              </span>
+                            </div>
+                            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                              <span style={{ color: '#4a5568', fontWeight: '500' }}>IFSC Code:</span>
+                              <span style={{ 
+                                color: '#2d3748', 
+                                fontWeight: '600',
+                                fontFamily: 'monospace'
+                              }}>
+                                {driver.getDriverBankAccountIFSCcode || 'N/A'}
                               </span>
                             </div>
                             <div style={{ display: 'flex', justifyContent: 'space-between' }}>

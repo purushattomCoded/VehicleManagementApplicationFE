@@ -19,8 +19,8 @@ const DriverAssignment = () => {
     navigate('/DriverAssignment/update-assignment');
   };
 
-  const handleViewAssignmentByDriver = () => {
-    navigate('/DriverAssignment/view-assignment-by-driver');
+  const handleViewDriverAssignment = () => {
+    navigate('/DriverAssignment/view-driver-assignment');
   };
 
   const handleViewAllAssignments = async () => {
@@ -39,6 +39,10 @@ const DriverAssignment = () => {
 
   const handleShowVehicleDrivers = () => {
     navigate('/DriverAssignment/ShowVehicleDrivers');
+  };
+
+  const handleDeleteAssignment = () => {
+    navigate('/DriverAssignment/delete-assignment');
   };
 
   // If on sub-route, show only the nested content
@@ -73,15 +77,6 @@ const DriverAssignment = () => {
           <button className="management-button">Update Now</button>
         </div>
         
-        <div className="management-card" onClick={handleViewAssignmentByDriver}>
-          <div className="management-icon">
-            <i className="fas fa-search"></i>
-          </div>
-          <h3 className="management-title">View Assignment By Driver</h3>
-          <p className="management-description">Search assignments by driver selection</p>
-          <button className="management-button">Search Now</button>
-        </div>
-        
         <div className="management-card" onClick={handleViewAllAssignments}>
           <div className="management-icon">
             <i className="fas fa-list"></i>
@@ -89,6 +84,15 @@ const DriverAssignment = () => {
           <h3 className="management-title">View All Assignments</h3>
           <p className="management-description">Browse through all driver assignments</p>
           <button className="management-button">View All</button>
+        </div>
+        
+        <div className="management-card" onClick={handleViewDriverAssignment}>
+          <div className="management-icon">
+            <i className="fas fa-search"></i>
+          </div>
+          <h3 className="management-title">View Driver All Time Assignment</h3>
+          <p className="management-description">Get Driver's Life time Assignment Details by driver selection</p>
+          <button className="management-button">Search Now</button>
         </div>
 
         <div className="management-card" onClick={handleViewDriverAssignmentByDateRange}>
@@ -107,6 +111,15 @@ const DriverAssignment = () => {
           <h3 className="management-title">Show Vehicle Drivers Details</h3>
           <p className="management-description">View driver assignment details for specific vehicle by date range</p>
           <button className="management-button">View Details</button>
+        </div>
+
+        <div className="management-card" onClick={handleDeleteAssignment}>
+          <div className="management-icon">
+            <i className="fas fa-trash-alt"></i>
+          </div>
+          <h3 className="management-title">Delete Assignment</h3>
+          <p className="management-description">Remove a driver assignment permanently</p>
+          <button className="management-button">Delete Assignment</button>
         </div>
       </div>
       

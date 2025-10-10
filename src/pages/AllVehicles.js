@@ -124,7 +124,7 @@ const AllVehicles = () => {
                   </div>
                   <div className="vehicle-detail-item">
                     <div className="vehicle-detail-label">Chassis Number</div>
-                    <div className="vehicle-detail-value">{vehicle.chasisNumber}</div>
+                    <div className="vehicle-detail-value">{vehicle.chassisNumber || 'N/A'}</div>
                   </div>
                   <div className="vehicle-detail-item">
                     <div className="vehicle-detail-label">RC Number</div>
@@ -153,6 +153,30 @@ const AllVehicles = () => {
                   <div className="vehicle-detail-item">
                     <div className="vehicle-detail-label">Insurance Valid Till</div>
                     <div className="vehicle-detail-value">{formatDateForDisplay(vehicle.insuranceActiveTillDate)}</div>
+                  </div>
+                  <div className="vehicle-detail-item">
+                    <div className="vehicle-detail-label">Bengal Permit Valid Till</div>
+                    <div className="vehicle-detail-value">{vehicle.bengalPermitValidTillDate ? formatDateForDisplay(vehicle.bengalPermitValidTillDate) : 'N/A'}</div>
+                  </div>
+                  <div className="vehicle-detail-item">
+                    <div className="vehicle-detail-label">All India Permit Valid Till</div>
+                    <div className="vehicle-detail-value">{vehicle.allIndiaPermitValidTillDate ? formatDateForDisplay(vehicle.allIndiaPermitValidTillDate) : 'N/A'}</div>
+                  </div>
+                  <div className="vehicle-detail-item">
+                    <div className="vehicle-detail-label">Temporary Permit Valid Till</div>
+                    <div className="vehicle-detail-value">{vehicle.temporayPermitValidTillDate ? formatDateForDisplay(vehicle.temporayPermitValidTillDate) : 'N/A'}</div>
+                  </div>
+                  <div className="vehicle-detail-item">
+                    <div className="vehicle-detail-label">Road Tax Paid Till</div>
+                    <div className="vehicle-detail-value">{vehicle.roadTaxPaidTillDate ? formatDateForDisplay(vehicle.roadTaxPaidTillDate) : 'N/A'}</div>
+                  </div>
+                  <div className="vehicle-detail-item">
+                    <div className="vehicle-detail-label">Pollution Certificate Valid Till</div>
+                    <div className="vehicle-detail-value">{vehicle.pollutionCertificateValidTillDate ? formatDateForDisplay(vehicle.pollutionCertificateValidTillDate) : 'N/A'}</div>
+                  </div>
+                  <div className="vehicle-detail-item">
+                    <div className="vehicle-detail-label">Fitness Certificate Valid Till</div>
+                    <div className="vehicle-detail-value">{vehicle.fitnessCertificateValidTillDate ? formatDateForDisplay(vehicle.fitnessCertificateValidTillDate) : 'N/A'}</div>
                   </div>
                 </div>
               </div>

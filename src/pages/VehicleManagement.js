@@ -33,6 +33,10 @@ const VehicleManagement = () => {
     }
   };
 
+  const handleDeleteVehicle = () => {
+    navigate('/VehicleManagement/delete-vehicle');
+  };
+
   // If on sub-route, show only the nested content
   if (isOnSubRoute) {
     return <Outlet />;
@@ -81,6 +85,15 @@ const VehicleManagement = () => {
           <h3 className="management-title">View All Vehicles</h3>
           <p className="management-description">Browse through all vehicles in your fleet</p>
           <button className="management-button">View All</button>
+        </div>
+        
+        <div className="management-card" onClick={handleDeleteVehicle}>
+          <div className="management-icon">
+            <i className="fas fa-trash-alt"></i>
+          </div>
+          <h3 className="management-title">Delete Vehicle</h3>
+          <p className="management-description">Remove a vehicle from your fleet permanently</p>
+          <button className="management-button">Delete Vehicle</button>
         </div>
       </div>
       

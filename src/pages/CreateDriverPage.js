@@ -25,10 +25,14 @@ const CreateDriverPage = () => {
   const [formData, setFormData] = useState({
     driverName: '',
     driverLicenseNumber: '',
+    driverAadhaarNumber: '',
     driverAdress: '',
     phoneNumber: '',
     driverSalary: '',
+    driverAdvanceAmount: '',
     driverBankAccount: '',
+    driverBankName: '',
+    getDriverBankAccountIFSCcode: '',
     driverUPIid: '',
     driverYearsOfExperience: '',
     driverSalaryDate: ''
@@ -60,6 +64,8 @@ const CreateDriverPage = () => {
       const submitData = {
         ...formData,
         driverSalary: parseInt(formData.driverSalary),
+        driverAdvanceAmount: parseInt(formData.driverAdvanceAmount),
+        driverAadhaarNumber: parseInt(formData.driverAadhaarNumber),
         driverYearsOfExperience: parseInt(formData.driverYearsOfExperience)
       };
 
@@ -126,6 +132,20 @@ const CreateDriverPage = () => {
             </div>
             
             <div className="form-group">
+              <label htmlFor="driverAadhaarNumber">Aadhaar Number</label>
+              <input
+                type="number"
+                id="driverAadhaarNumber"
+                name="driverAadhaarNumber"
+                className="form-control"
+                value={formData.driverAadhaarNumber}
+                onChange={handleChange}
+                placeholder="Enter 12-digit Aadhaar number"
+                required
+              />
+            </div>
+            
+            <div className="form-group">
               <label htmlFor="phoneNumber">Phone Number</label>
               <input
                 type="tel"
@@ -167,6 +187,20 @@ const CreateDriverPage = () => {
             </div>
             
             <div className="form-group">
+              <label htmlFor="driverAdvanceAmount">Advance Amount (₹)</label>
+              <input
+                type="number"
+                id="driverAdvanceAmount"
+                name="driverAdvanceAmount"
+                className="form-control"
+                value={formData.driverAdvanceAmount}
+                onChange={handleChange}
+                placeholder="Enter advance amount"
+                required
+              />
+            </div>
+            
+            <div className="form-group">
               <label htmlFor="driverYearsOfExperience">Years of Experience</label>
               <input
                 type="number"
@@ -194,6 +228,36 @@ const CreateDriverPage = () => {
               />
             </div>
             
+            <div className="form-group">
+              <label htmlFor="driverBankName">Bank Name</label>
+              <input
+                type="text"
+                id="driverBankName"
+                name="driverBankName"
+                className="form-control"
+                value={formData.driverBankName}
+                onChange={handleChange}
+                placeholder="e.g., State Bank of India"
+                required
+              />
+            </div>
+            
+            <div className="form-group">
+              <label htmlFor="getDriverBankAccountIFSCcode">Bank IFSC Code</label>
+              <input
+                type="text"
+                id="getDriverBankAccountIFSCcode"
+                name="getDriverBankAccountIFSCcode"
+                className="form-control"
+                value={formData.getDriverBankAccountIFSCcode}
+                onChange={handleChange}
+                placeholder="e.g., SBIN0001234"
+                required
+              />
+            </div>
+          </div>
+          
+          <div className="form-grid">
             <div className="form-group">
               <label htmlFor="driverUPIid">UPI ID</label>
               <input

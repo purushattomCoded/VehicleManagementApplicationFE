@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
+import { triggerpoint } from '../config';
 import './HomePage.css';
 
 // Vehicle Dropdown Component
@@ -14,7 +15,7 @@ function VehicleDropdown({ value, onChange }) {
   const dropdownRef = useRef();
 
   useEffect(() => {
-    fetch('http://localhost:5211/vehicle/get-list-of-vehicleNumbers')
+    fetch(`${triggerpoint}/vehicle/get-list-of-vehicleNumbers`)
       .then(res => res.json())
       .then(data => setVehicleOptions(data))
       .catch(error => console.error('Error fetching vehicles:', error));
@@ -142,7 +143,7 @@ const ShowVehicleDriversPage = () => {
     
     try {
       const response = await axios.get(
-        `http://localhost:5211/driverAssignment/get-driverAssignmentDetails-by-vehicle-and-byDateRange?vehicleNumber=${selectedVehicle}&selectStartDate=${startDate}&selectEndDate=${endDate}`
+        `${triggerpoint}/driverAssignment/get-driverAssignmentDetails-by-vehicle-and-byDateRange?vehicleNumber=${selectedVehicle}&selectStartDate=${startDate}&selectEndDate=${endDate}`
       );
       setAssignmentData(response.data);
     } catch (error) {
@@ -601,7 +602,7 @@ const ShowVehicleDriversPage = () => {
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 0', borderBottom: '1px solid #c6f6d5' }}>
                       <span style={{ color: '#718096', fontWeight: '500' }}>Chassis Number:</span>
-                      <span style={{ color: '#2d3748', fontWeight: '600' }}>{assignmentData.vehicleDTO.chasisNumber}</span>
+                      <span style={{ color: '#2d3748', fontWeight: '600' }}>{assignmentData.vehicleDTO.chassisNumber || 'N/A'}</span>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 0', borderBottom: '1px solid #c6f6d5' }}>
                       <span style={{ color: '#718096', fontWeight: '500' }}>Financer Company:</span>

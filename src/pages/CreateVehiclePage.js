@@ -12,7 +12,7 @@ const CreateVehiclePage = () => {
       vehicleName: '',
       vehicleNumber: '',
       engineNumber: '',
-      chasisNumber: '',
+      chassisNumber: '',
       rcNumber: '',
       financerCompany: '',
       loanAmount: '',
@@ -20,6 +20,12 @@ const CreateVehiclePage = () => {
       emiDate: '',
       insuranceCompanyName: '',
       insuranceActiveTillDate: '',
+      bengalPermitValidTillDate: '',
+      allIndiaPermitValidTillDate: '',
+      temporayPermitValidTillDate: '',
+      roadTaxPaidTillDate: '',
+      pollutionCertificateValidTillDate: '',
+      fitnessCertificateValidTillDate: '',
     });
     const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -148,13 +154,13 @@ const CreateVehiclePage = () => {
           </div>
           
           <div className="form-group">
-            <label htmlFor="chasisNumber">Chassis Number</label>
+            <label htmlFor="chassisNumber">Chassis Number</label>
             <input
               type="text"
-              id="chasisNumber"
-              name="chasisNumber"
+              id="chassisNumber"
+              name="chassisNumber"
               className="form-control"
-              value={formData.chasisNumber}
+              value={formData.chassisNumber}
               onChange={handleChange}
               required
             />
@@ -253,7 +259,88 @@ const CreateVehiclePage = () => {
               onChange={handleChange}
               required
             />
-
+          </div>
+        </div>
+        
+        <div className="form-grid">
+          <div className="form-group">
+            <label htmlFor="bengalPermitValidTillDate">Bengal Permit Valid Till</label>
+            <input
+              type="date"
+              id="bengalPermitValidTillDate"
+              name="bengalPermitValidTillDate"
+              className="form-control"
+              value={formData.bengalPermitValidTillDate}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          
+          <div className="form-group">
+            <label htmlFor="allIndiaPermitValidTillDate">All India Permit Valid Till</label>
+            <input
+              type="date"
+              id="allIndiaPermitValidTillDate"
+              name="allIndiaPermitValidTillDate"
+              className="form-control"
+              value={formData.allIndiaPermitValidTillDate}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          
+          <div className="form-group">
+            <label htmlFor="temporayPermitValidTillDate">Temporary Permit Valid Till</label>
+            <input
+              type="date"
+              id="temporayPermitValidTillDate"
+              name="temporayPermitValidTillDate"
+              className="form-control"
+              value={formData.temporayPermitValidTillDate}
+              onChange={handleChange}
+              required
+            />
+          </div>
+        </div>
+        
+        <div className="form-grid">
+          <div className="form-group">
+            <label htmlFor="roadTaxPaidTillDate">Road Tax Paid Till</label>
+            <input
+              type="date"
+              id="roadTaxPaidTillDate"
+              name="roadTaxPaidTillDate"
+              className="form-control"
+              value={formData.roadTaxPaidTillDate}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          
+          <div className="form-group">
+            <label htmlFor="pollutionCertificateValidTillDate">Pollution Certificate Valid Till</label>
+            <input
+              type="date"
+              id="pollutionCertificateValidTillDate"
+              name="pollutionCertificateValidTillDate"
+              className="form-control"
+              value={formData.pollutionCertificateValidTillDate}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          
+          <div className="form-group">
+            <label htmlFor="fitnessCertificateValidTillDate">Fitness Certificate Valid Till</label>
+            <input
+              type="date"
+              id="fitnessCertificateValidTillDate"
+              name="fitnessCertificateValidTillDate"
+              className="form-control"
+              value={formData.fitnessCertificateValidTillDate}
+              onChange={handleChange}
+              required
+            />
           </div>
         </div>
         

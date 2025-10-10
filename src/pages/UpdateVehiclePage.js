@@ -12,7 +12,7 @@ const UpdateVehiclePage = () => {
     vehicleName: '',
     vehicleNumber: '',
     engineNumber: '',
-    chasisNumber: '',
+    chassisNumber: '',
     rcNumber: '',
     financerCompany: '',
     loanAmount: '',
@@ -134,13 +134,13 @@ const UpdateVehiclePage = () => {
           </div>
           
           <div className="form-group">
-            <label htmlFor="chasisNumber">Chassis Number</label>
+            <label htmlFor="chassisNumber">Chassis Number</label>
             <input
               type="text"
-              id="chasisNumber"
-              name="chasisNumber"
+              id="chassisNumber"
+              name="chassisNumber"
               className="form-control"
-              value={formData.chasisNumber}
+              value={formData.chassisNumber}
               onChange={handleChange}
               required
             />

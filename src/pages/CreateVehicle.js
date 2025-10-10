@@ -13,7 +13,7 @@ const CreateVehicle = () => {
     vehicleNumber: '',
     vehicleOwnerName: '',
     engineNumber: '',
-    chasisNumber: '',
+    chassisNumber: '',
     rcNumber: '',
     financerCompany: '',
     loanAmount: '',
@@ -109,12 +109,12 @@ const CreateVehicle = () => {
             </div>
 
             <div className="form-group">
-              <label>Chasis Number</label>
+              <label>Chassis Number</label>
               <input
                 type="text"
-                name="chasisNumber"
+                name="chassisNumber"
                 className="form-control"
-                value={form.chasisNumber}
+                value={form.chassisNumber}
                 onChange={handleChange}
                 required
                 placeholder="e.g., CHS987654321"
